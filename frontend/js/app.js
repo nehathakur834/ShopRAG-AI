@@ -1,4 +1,4 @@
-/* ShopAssist — storefront, chat, orders, cancellation, returns, realtime. */
+/* ShopRAG-AI — storefront, chat, orders, cancellation, returns, realtime. */
 (() => {
   "use strict";
 
@@ -961,7 +961,7 @@
         el("div", {
           className: "thread-meta",
           text: support
-            ? `ShopAssist support · ${entry.at}`
+            ? `ShopRAG-AI support · ${entry.at}`
             : entry.at ? `You · follow-up ${entry.at}` : `You · ${when(ticket.created_at)}`,
         }),
         el("div", { className: "thread-text", text: entry.text }),
@@ -969,7 +969,7 @@
     });
     if (ticket.admin_response) {
       thread.appendChild(el("div", { className: "thread-entry thread-admin" }, [
-        el("div", { className: "thread-meta", text: `ShopAssist support · ${when(ticket.responded_at)}` }),
+        el("div", { className: "thread-meta", text: `ShopRAG-AI support · ${when(ticket.responded_at)}` }),
         el("div", { className: "thread-text", text: ticket.admin_response }),
       ]));
     }

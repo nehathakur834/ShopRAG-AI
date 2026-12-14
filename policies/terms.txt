@@ -1,4 +1,4 @@
-SHOPASSIST LIVE — TERMS OF DEMO USE (SAMPLE)
+SHOPRAG-AI — TERMS OF DEMO USE (SAMPLE)
 
 This is a synthetic demo application. All customers, products, orders, payments, shipments, returns and refunds in the seeded database are fictional.
 

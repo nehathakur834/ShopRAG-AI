@@ -1,4 +1,4 @@
-# ShopAssist Live — full ER diagram
+# ShopRAG-AI — full ER diagram
 
 The full-size diagram is available as [PNG](diagrams/shopassist-full-database-er-diagram.png) and [zoomable SVG](diagrams/shopassist-full-database-er-diagram.svg).
 

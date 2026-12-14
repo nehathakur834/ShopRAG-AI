@@ -1,4 +1,4 @@
-# ShopAssist Live
+# ShopRAG-AI
 
 A runnable ecommerce support demo: a storefront with a floating chatbot, a
 PostgreSQL-backed support API, retrieval-augmented policy answers, realtime

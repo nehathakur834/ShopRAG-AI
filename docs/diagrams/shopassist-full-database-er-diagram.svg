@@ -2,7 +2,7 @@
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#93a4b8"/></marker></defs>
 <rect width="100%" height="100%" fill="#f6f8fb"/>
 <style>text{font-family:Arial,Helvetica,sans-serif} .title{font-size:42px;font-weight:700;fill:#172033} .sub{font-size:20px;fill:#667085} .group{font-size:16px;font-weight:700;fill:white} .table{font-size:21px;font-weight:700;fill:#172033} .field{font-size:15px;fill:#334155} .keys{font-size:14px;fill:#667085} .foot{font-size:16px;fill:#475467}</style>
-<text x="44" y="45" style="font-size:23px;font-weight:700;fill:#0f766e">ShopAssist Live</text>
+<text x="44" y="45" style="font-size:23px;font-weight:700;fill:#0f766e">ShopRAG-AI</text>
 <text x="44" y="100" class="title">Full database ER diagram</text>
 <text x="44" y="140" class="sub">All columns, primary keys, foreign keys, and unique keys from the current SQLAlchemy model metadata</text>
 

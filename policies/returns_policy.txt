@@ -1,6 +1,6 @@
-SHOPASSIST LIVE — RETURNS AND EXCHANGE POLICY (SAMPLE)
+SHOPRAG-AI — RETURNS AND EXCHANGE POLICY (SAMPLE)
 
-This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+This is a sample policy for the ShopRAG-AI demo store. It is synthetic and is not a real merchant's policy.
 
 1. Return window
 You may request a return within 7 calendar days of delivery. The count starts on the delivery date recorded by the carrier. Requests after the seventh day are rejected automatically by the return eligibility check.

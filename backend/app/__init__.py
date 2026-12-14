@@ -1,1 +1,1 @@
-"""ShopAssist Live backend."""
+"""ShopRAG-AI backend."""

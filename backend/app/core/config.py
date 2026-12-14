@@ -23,7 +23,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    app_name: str = "ShopAssist Live"
+    app_name: str = "ShopRAG-AI"
     app_env: str = "demo"
     app_origin: str = "http://localhost:8000"
     host: str = "0.0.0.0"

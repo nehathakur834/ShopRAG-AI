@@ -1,4 +1,4 @@
-# Demo Guide — ShopAssist Live
+# Demo Guide — ShopRAG-AI
 
 A 15–18 minute scripted walkthrough. Every answer below comes from PostgreSQL or
 from retrieved policy text; nothing is hardcoded per customer.

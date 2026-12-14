@@ -1,4 +1,4 @@
-# ShopAssist Live — Local Setup Guide (macOS, native)
+# ShopRAG-AI — Local Setup Guide (macOS, native)
 
 The original setup was recorded on **30 November 2026**. RAG architecture and machine
 state sections were updated on **2 December 2026** for PostgreSQL/pgvector. Earlier test
@@ -376,7 +376,7 @@ Startup should look like this (real output):
 
 ```text
 INFO:     Started server process [20915]
-{"message": "ShopAssist Live started in demo mode"}
+{"message": "ShopRAG-AI started in demo mode"}
 {"message": "Outbox worker ... started"}
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000

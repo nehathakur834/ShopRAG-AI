@@ -1,4 +1,4 @@
-# ShopAssist Live Ecommerce Operations Guide
+# ShopRAG-AI Ecommerce Operations Guide
 
 **System Status**: RUNNING ✅  
 **Last Verified**: November 30, 2026  
@@ -9,7 +9,7 @@
 
 ## 📊 System Overview
 
-ShopAssist Live is a production-ready ecommerce support chatbot system with:
+ShopRAG-AI is a production-ready ecommerce support chatbot system with:
 
 ### ✅ Current Status
 - **PostgreSQL Database**: ✅ Running (16.2) with ecommerce schema deployed

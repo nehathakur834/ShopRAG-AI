@@ -1,4 +1,4 @@
-"""ShopAssist Live FastAPI application."""
+"""ShopRAG-AI FastAPI application."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ async def lifespan(app: FastAPI):
         from app.realtime.redis_bridge import start_redis_subscriber
 
         tasks.append(asyncio.create_task(start_redis_subscriber(stop), name="redis-subscriber"))
-    logger.info("ShopAssist Live started in %s mode", settings.app_env)
+    logger.info("ShopRAG-AI started in %s mode", settings.app_env)
     try:
         yield
     finally:

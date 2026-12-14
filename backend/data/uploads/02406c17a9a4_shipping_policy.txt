@@ -1,6 +1,6 @@
-SHOPASSIST LIVE — SHIPPING AND DELIVERY POLICY (SAMPLE)
+SHOPRAG-AI — SHIPPING AND DELIVERY POLICY (SAMPLE)
 
-This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+This is a sample policy for the ShopRAG-AI demo store. It is synthetic and is not a real merchant's policy.
 
 1. Dispatch time
 Orders are packed and handed to the carrier within 1 to 2 business days after payment confirmation. Cash-on-delivery orders are dispatched after an address verification call. Orders placed on Sunday or a public holiday are processed on the next business day.

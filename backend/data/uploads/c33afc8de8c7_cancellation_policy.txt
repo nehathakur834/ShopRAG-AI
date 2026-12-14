@@ -1,6 +1,6 @@
-SHOPASSIST LIVE — ORDER CANCELLATION POLICY (SAMPLE)
+SHOPRAG-AI — ORDER CANCELLATION POLICY (SAMPLE)
 
-This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+This is a sample policy for the ShopRAG-AI demo store. It is synthetic and is not a real merchant's policy.
 
 1. When cancellation is allowed
 An order can be cancelled free of charge while it is PENDING, CONFIRMED, PROCESSING or PACKED, and before the carrier has picked it up. Once the shipment status is PICKED_UP, IN_TRANSIT, OUT_FOR_DELIVERY or DELIVERED, cancellation is no longer possible. Delivered orders must use the return process instead.

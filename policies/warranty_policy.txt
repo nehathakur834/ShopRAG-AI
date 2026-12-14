@@ -1,6 +1,6 @@
-SHOPASSIST LIVE — WARRANTY POLICY (SAMPLE)
+SHOPRAG-AI — WARRANTY POLICY (SAMPLE)
 
-This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+This is a sample policy for the ShopRAG-AI demo store. It is synthetic and is not a real merchant's policy.
 
 1. Manufacturer warranty
 Electronics carry the manufacturer's warranty stated on the product page, typically 6 to 12 months from delivery. Apparel, footwear and accessories do not carry a separate warranty but are covered by the 7-day return policy for manufacturing defects noticed on arrival.

@@ -1,4 +1,4 @@
-"""Deterministic, idempotent demo seed for ShopAssist Live.
+"""Deterministic, idempotent demo seed for ShopRAG-AI.
 
 Creates 200 customers + admin, 300 products, 500 orders with items, payments,
 shipments, delivery events, returns, refunds, tickets and the policy index.
@@ -915,7 +915,7 @@ async def main(reset: bool, skip_policies: bool, policies_only: bool) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Seed ShopAssist Live demo data")
+    parser = argparse.ArgumentParser(description="Seed ShopRAG-AI demo data")
     parser.add_argument("--reset", action="store_true", help="TRUNCATE demo tables first")
     parser.add_argument("--yes", action="store_true", help="required together with --reset")
     parser.add_argument("--skip-policies", action="store_true")

@@ -1,4 +1,4 @@
-# ShopAssist Live audit report
+# ShopRAG-AI audit report
 
 **Audit performed:** 2026-12-01 04:37 UTC  
 **Scope:** static source review of the FastAPI service, Vanilla JS storefront/admin, SQLAlchemy models and migration, security controls, document ingestion, indexing/retrieval, and OpenAI adapter. Local artifact inspection covered the persisted FAISS index metadata/mapping and policy upload files.  

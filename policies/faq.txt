@@ -1,6 +1,6 @@
-SHOPASSIST LIVE — FREQUENTLY ASKED QUESTIONS (SAMPLE)
+SHOPRAG-AI — FREQUENTLY ASKED QUESTIONS (SAMPLE)
 
-This is a sample document for the ShopAssist Live demo store. It is synthetic.
+This is a sample document for the ShopRAG-AI demo store. It is synthetic.
 
 Q: Which payment methods are supported?
 A: UPI, credit and debit cards, netbanking and cash on delivery. Card numbers are never stored by this application; only a masked provider reference is kept.

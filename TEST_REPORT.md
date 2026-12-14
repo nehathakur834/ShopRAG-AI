@@ -1,4 +1,4 @@
-# Test Report — ShopAssist Live
+# Test Report — ShopRAG-AI
 
 **Run date:** 30 November 2026
 **Environment:** macOS 14.5 (x86_64), Python 3.12.16, PostgreSQL 16.2

@@ -1,4 +1,4 @@
-/* ShopAssist storefront shell — views, catalogue extras, product detail.
+/* ShopRAG-AI storefront shell — views, catalogue extras, product detail.
    Runs after app.js. Uses window.ShopAssist for shared helpers. */
 (() => {
   "use strict";

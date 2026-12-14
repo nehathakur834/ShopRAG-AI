@@ -1,4 +1,4 @@
-/* ShopAssist — admin dashboard. */
+/* ShopRAG-AI — admin dashboard. */
 (() => {
   "use strict";
 

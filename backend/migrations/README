@@ -1,3 +1,3 @@
-Alembic migration history for ShopAssist Live (PostgreSQL only).
+Alembic migration history for ShopRAG-AI (PostgreSQL only).
 
 Run from backend/: `alembic upgrade head`

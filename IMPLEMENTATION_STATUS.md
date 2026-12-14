@@ -1,4 +1,4 @@
-# Implementation Status — ShopAssist Live
+# Implementation Status — ShopRAG-AI
 
 **Audit date:** 30 November 2026
 **Scope:** existing project at `shopassist-live` (FastAPI + PostgreSQL + vanilla JS).

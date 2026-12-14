@@ -1,6 +1,6 @@
-SHOPASSIST LIVE — REFUND POLICY (SAMPLE)
+SHOPRAG-AI — REFUND POLICY (SAMPLE)
 
-This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+This is a sample policy for the ShopRAG-AI demo store. It is synthetic and is not a real merchant's policy.
 
 1. When a refund is created
 A refund is created when a prepaid order is cancelled before dispatch, or when a return is approved. Refunds are not created automatically just because time has passed or because a customer asks in chat.

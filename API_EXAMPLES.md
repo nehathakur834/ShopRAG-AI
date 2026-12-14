@@ -1,4 +1,4 @@
-# API Examples — ShopAssist Live
+# API Examples — ShopRAG-AI
 
 Base URL: `http://127.0.0.1:8000`. All JSON errors use:
 

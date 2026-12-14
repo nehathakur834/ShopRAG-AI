@@ -40,14 +40,14 @@ def _pdf(source: str, destination: Path) -> None:
         remaining = remaining[cutoff:]
         page = document.new_page()
         rect = fitz.Rect(margin, margin, page.rect.width - margin, page.rect.height - margin)
-    document.set_metadata({"title": source, "author": "ShopAssist Live demo"})
+    document.set_metadata({"title": source, "author": "ShopRAG-AI demo"})
     document.save(destination)
     document.close()
 
 
 def _docx(source: str, destination: Path) -> None:
     document = Document()
-    document.add_heading("ShopAssist Live — Warranty Policy", level=1)
+    document.add_heading("ShopRAG-AI — Warranty Policy", level=1)
     for block in _text(source).split("\n\n"):
         lines = [line.strip() for line in block.splitlines() if line.strip()]
         if not lines:
