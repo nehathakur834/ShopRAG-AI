@@ -1,0 +1,19 @@
+{
+  "audit_date": "2026-12-01",
+  "status": "NOT_RUN",
+  "reason": "Current runtime evaluation could not run: .venv/bin/python3.12 points to missing /tmp/sa-tools/python/bin/python3.12; system Python 3.13 has none of pytest, FAISS, NumPy, SQLAlchemy or FastAPI; no API responded on 127.0.0.1:8000 or :8001.",
+  "evaluated_cases": 0,
+  "metrics": null,
+  "metric_definitions_for_future_run": {
+    "recall_at_k": "fraction of cases with at least one expected source in the first k retrieved sources",
+    "mean_reciprocal_rank": "mean reciprocal rank of the first expected source",
+    "answer_faithfulness": "requires a separate labeled/entailment evaluation; not inferred from citations"
+  },
+  "cases": [
+    {"id": 1, "status": "NOT_RUN"}, {"id": 2, "status": "NOT_RUN"}, {"id": 3, "status": "NOT_RUN"}, {"id": 4, "status": "NOT_RUN"}, {"id": 5, "status": "NOT_RUN"},
+    {"id": 6, "status": "NOT_RUN"}, {"id": 7, "status": "NOT_RUN"}, {"id": 8, "status": "NOT_RUN"}, {"id": 9, "status": "NOT_RUN"}, {"id": 10, "status": "NOT_RUN"},
+    {"id": 11, "status": "NOT_RUN"}, {"id": 12, "status": "NOT_RUN"}, {"id": 13, "status": "NOT_RUN"}, {"id": 14, "status": "NOT_RUN"}, {"id": 15, "status": "NOT_RUN"},
+    {"id": 16, "status": "NOT_RUN"}, {"id": 17, "status": "NOT_RUN"}, {"id": 18, "status": "NOT_RUN"}, {"id": 19, "status": "NOT_RUN"}, {"id": 20, "status": "NOT_RUN"}
+  ],
+  "privacy": "No retrieved passages, user messages, customer records or secrets are stored here."
+}

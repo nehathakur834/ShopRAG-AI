@@ -1,0 +1,35 @@
+flowchart LR
+  Browser[Vanilla JS storefront and admin] -->|same-origin HTTP| API[FastAPI]
+  Browser -->|ticket-authenticated WebSocket| WS[WebSocket endpoint]
+  API --> Auth[JWT session, role, CSRF and rate-limit checks]
+  API --> Domain[Commerce and support services]
+  Domain --> PG[(PostgreSQL via SQLAlchemy)]
+  PG --> CRUD[Orders, customers, catalogue, chat, policies]
+
+  Admin[Admin document upload] --> Validate[Type, size and hash validation]
+  Validate --> File[(Local uploaded files)]
+  Validate --> Extract[PDF, DOCX, TXT or CSV extraction]
+  Extract --> Chunk[Paragraph-aware word chunks]
+  Chunk --> Rows[(PostgreSQL document and chunk rows)]
+  Rows --> Embed[Sentence Transformers or hash fallback]
+  Embed --> FAISS[(Local FAISS IndexFlatIP + mapping + metadata)]
+  Browser -->|policy question| API
+  API --> QueryEmbed[Embed query with active local embedder]
+  QueryEmbed --> FAISS
+  FAISS --> Revalidate[Filter against active DB documents + threshold]
+  Revalidate --> Context[Numbered retrieved passages]
+  Context --> OpenAI[Optional OpenAI Chat Completions rewriter]
+  Context --> Fallback[Quoted passage fallback]
+  OpenAI --> Citations[Syntactic citation-number check]
+  Citations -->|accepted| API
+  Citations -->|rejected/error| Fallback
+  Fallback --> API
+  API -->|answer + source metadata| Browser
+
+  Domain --> Outbox[(PostgreSQL outbox)]
+  Outbox --> Fanout[Local hub / optional Redis bridge]
+  Fanout --> WS
+
+  note1[No pgvector column/search in current source. OpenAI is not used for embeddings.]:::note
+  FAISS -.-> note1
+  classDef note fill:#fff3cd,stroke:#856404,color:#333;

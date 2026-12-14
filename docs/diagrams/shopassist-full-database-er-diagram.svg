@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2868" height="4024" viewBox="0 0 2868 4024">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#93a4b8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f6f8fb"/>
+<style>text{font-family:Arial,Helvetica,sans-serif} .title{font-size:42px;font-weight:700;fill:#172033} .sub{font-size:20px;fill:#667085} .group{font-size:16px;font-weight:700;fill:white} .table{font-size:21px;font-weight:700;fill:#172033} .field{font-size:15px;fill:#334155} .keys{font-size:14px;fill:#667085} .foot{font-size:16px;fill:#475467}</style>
+<text x="44" y="45" style="font-size:23px;font-weight:700;fill:#0f766e">ShopAssist Live</text>
+<text x="44" y="100" class="title">Full database ER diagram</text>
+<text x="44" y="140" class="sub">All columns, primary keys, foreign keys, and unique keys from the current SQLAlchemy model metadata</text>
+
+<path d="M2174,322.0 H1434.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M754,1456.5 H724.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M2174,1025.5 H1434.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M754,3742.5 H724.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,420.5 H1434.0 V1456.5 H1404" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,420.5 H1079.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,1606.5 H1079.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,1606.5 H1434.0 V1456.5 H1404" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,1606.5 H1079.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,1133.5 H1434.0 V2308.5 H1404" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,1133.5 H1434.0 V1456.5 H1404" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,1133.5 H1079.0 V383.0 H694" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<path d="M1464,759.0 H1434.0 V1907.5 H1404" fill="none" stroke="#93a4b8" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<rect x="44" y="170" width="650" height="26" rx="8" fill="#0f766e"/><text x="58" y="189" class="group">CUSTOMERS &amp; ACCESS</text>
+<rect x="44" y="214" width="650" height="338" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,226 v314" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="246" class="table">customers</text><line x1="62" y1="257" x2="680" y2="257" stroke="#d7dee8"/>
+<text x="66" y="279" class="field" style="fill:#334155;font-weight:400">email   VARCHAR(320)   [UQ]</text>
+<text x="66" y="304" class="field" style="fill:#334155;font-weight:400">full_name   VARCHAR(160)</text>
+<text x="66" y="329" class="field" style="fill:#334155;font-weight:400">phone   VARCHAR(32) NULL</text>
+<text x="66" y="354" class="field" style="fill:#334155;font-weight:400">role   VARCHAR(16)</text>
+<text x="66" y="379" class="field" style="fill:#334155;font-weight:400">password_hash   VARCHAR(255) NULL</text>
+<text x="66" y="404" class="field" style="fill:#334155;font-weight:400">is_active   BOOLEAN</text>
+<text x="66" y="429" class="field" style="fill:#334155;font-weight:400">last_login_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="66" y="454" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="66" y="479" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="504" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="528" class="keys">UNIQUE (email)</text>
+<rect x="44" y="576" width="650" height="413" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,588 v389" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="608" class="table">customer_addresses</text><line x1="62" y1="619" x2="680" y2="619" stroke="#d7dee8"/>
+<text x="66" y="641" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id, UQ]</text>
+<text x="66" y="666" class="field" style="fill:#334155;font-weight:400">label   VARCHAR(40)   [UQ]</text>
+<text x="66" y="691" class="field" style="fill:#334155;font-weight:400">line1   VARCHAR(200)</text>
+<text x="66" y="716" class="field" style="fill:#334155;font-weight:400">line2   VARCHAR(200) NULL</text>
+<text x="66" y="741" class="field" style="fill:#334155;font-weight:400">city   VARCHAR(100)</text>
+<text x="66" y="766" class="field" style="fill:#334155;font-weight:400">state   VARCHAR(100)</text>
+<text x="66" y="791" class="field" style="fill:#334155;font-weight:400">postal_code   VARCHAR(20)</text>
+<text x="66" y="816" class="field" style="fill:#334155;font-weight:400">country   VARCHAR(60)</text>
+<text x="66" y="841" class="field" style="fill:#334155;font-weight:400">phone   VARCHAR(32) NULL</text>
+<text x="66" y="866" class="field" style="fill:#334155;font-weight:400">is_default   BOOLEAN</text>
+<text x="66" y="891" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="66" y="916" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="941" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="965" class="keys">UNIQUE (customer_id, label)</text>
+<rect x="44" y="1013" width="650" height="313" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,1025 v289" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="1045" class="table">auth_sessions</text><line x1="62" y1="1056" x2="680" y2="1056" stroke="#d7dee8"/>
+<text x="66" y="1078" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="66" y="1103" class="field" style="fill:#334155;font-weight:400">jti   VARCHAR(64)   [UQ]</text>
+<text x="66" y="1128" class="field" style="fill:#334155;font-weight:400">user_agent   VARCHAR(400) NULL</text>
+<text x="66" y="1153" class="field" style="fill:#334155;font-weight:400">ip_address   VARCHAR(64) NULL</text>
+<text x="66" y="1178" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="1203" class="field" style="fill:#334155;font-weight:400">last_seen_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="66" y="1228" class="field" style="fill:#334155;font-weight:400">expires_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="1253" class="field" style="fill:#334155;font-weight:400">revoked_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="66" y="1278" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="66" y="1302" class="keys">UNIQUE (jti)</text>
+<rect x="44" y="1350" width="650" height="291" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,1362 v267" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="1382" class="table">otp_challenges</text><line x1="62" y1="1393" x2="680" y2="1393" stroke="#d7dee8"/>
+<text x="66" y="1415" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="66" y="1440" class="field" style="fill:#334155;font-weight:400">code_hash   VARCHAR(128)</text>
+<text x="66" y="1465" class="field" style="fill:#334155;font-weight:400">purpose   VARCHAR(32)</text>
+<text x="66" y="1490" class="field" style="fill:#334155;font-weight:400">attempts   INTEGER</text>
+<text x="66" y="1515" class="field" style="fill:#334155;font-weight:400">max_attempts   INTEGER</text>
+<text x="66" y="1540" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="1565" class="field" style="fill:#334155;font-weight:400">expires_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="1590" class="field" style="fill:#334155;font-weight:400">consumed_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="66" y="1615" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="44" y="1665" width="650" height="288" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,1677 v264" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="1697" class="table">ws_tickets</text><line x1="62" y1="1708" x2="680" y2="1708" stroke="#d7dee8"/>
+<text x="66" y="1730" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="66" y="1755" class="field" style="fill:#255c9a;font-weight:700">session_id   UUID   [FK→auth_sessions.id]</text>
+<text x="66" y="1780" class="field" style="fill:#334155;font-weight:400">jti   VARCHAR(64)   [UQ]</text>
+<text x="66" y="1805" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="1830" class="field" style="fill:#334155;font-weight:400">expires_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="1855" class="field" style="fill:#334155;font-weight:400">used_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="66" y="1880" class="field" style="fill:#334155;font-weight:400">meta   JSONB NULL</text>
+<text x="66" y="1905" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="66" y="1929" class="keys">UNIQUE (jti)</text>
+<rect x="44" y="1977" width="650" height="316" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,1989 v292" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="2009" class="table">audit_logs</text><line x1="62" y1="2020" x2="680" y2="2020" stroke="#d7dee8"/>
+<text x="66" y="2042" class="field" style="fill:#255c9a;font-weight:700">actor_id   UUID NULL   [FK→customers.id]</text>
+<text x="66" y="2067" class="field" style="fill:#334155;font-weight:400">actor_role   VARCHAR(16) NULL</text>
+<text x="66" y="2092" class="field" style="fill:#334155;font-weight:400">action   VARCHAR(80)</text>
+<text x="66" y="2117" class="field" style="fill:#334155;font-weight:400">resource_type   VARCHAR(40)</text>
+<text x="66" y="2142" class="field" style="fill:#334155;font-weight:400">resource_id   VARCHAR(64) NULL</text>
+<text x="66" y="2167" class="field" style="fill:#334155;font-weight:400">ip_address   VARCHAR(64) NULL</text>
+<text x="66" y="2192" class="field" style="fill:#334155;font-weight:400">user_agent   VARCHAR(400) NULL</text>
+<text x="66" y="2217" class="field" style="fill:#334155;font-weight:400">meta   JSONB NULL</text>
+<text x="66" y="2242" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="2267" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="44" y="2317" width="650" height="338" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,2329 v314" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="2349" class="table">idempotency_keys</text><line x1="62" y1="2360" x2="680" y2="2360" stroke="#d7dee8"/>
+<text x="66" y="2382" class="field" style="fill:#255c9a;font-weight:700">actor_id   UUID   [FK→customers.id, UQ]</text>
+<text x="66" y="2407" class="field" style="fill:#334155;font-weight:400">operation   VARCHAR(60)   [UQ]</text>
+<text x="66" y="2432" class="field" style="fill:#334155;font-weight:400">key   VARCHAR(120)   [UQ]</text>
+<text x="66" y="2457" class="field" style="fill:#334155;font-weight:400">request_hash   VARCHAR(64)</text>
+<text x="66" y="2482" class="field" style="fill:#334155;font-weight:400">response_status   INTEGER</text>
+<text x="66" y="2507" class="field" style="fill:#334155;font-weight:400">response_body   JSONB</text>
+<text x="66" y="2532" class="field" style="fill:#334155;font-weight:400">expires_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="2557" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="66" y="2582" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="2607" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="2631" class="keys">UNIQUE (actor_id, operation, key)</text>
+<rect x="44" y="2679" width="650" height="366" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M51,2691 v342" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<text x="66" y="2711" class="table">outbox</text><line x1="62" y1="2722" x2="680" y2="2722" stroke="#d7dee8"/>
+<text x="66" y="2744" class="field" style="fill:#334155;font-weight:400">aggregate_type   VARCHAR(40)</text>
+<text x="66" y="2769" class="field" style="fill:#334155;font-weight:400">aggregate_id   UUID</text>
+<text x="66" y="2794" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID NULL   [FK→customers.id]</text>
+<text x="66" y="2819" class="field" style="fill:#334155;font-weight:400">event_type   VARCHAR(40)</text>
+<text x="66" y="2844" class="field" style="fill:#334155;font-weight:400">payload   JSONB</text>
+<text x="66" y="2869" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(16)</text>
+<text x="66" y="2894" class="field" style="fill:#334155;font-weight:400">attempts   INTEGER</text>
+<text x="66" y="2919" class="field" style="fill:#334155;font-weight:400">available_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="2944" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="66" y="2969" class="field" style="fill:#334155;font-weight:400">published_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="66" y="2994" class="field" style="fill:#334155;font-weight:400">last_error   TEXT NULL</text>
+<text x="66" y="3019" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="754" y="170" width="650" height="26" rx="8" fill="#2563eb"/><text x="768" y="189" class="group">CATALOG, ORDERS &amp; FULFILMENT</text>
+<rect x="754" y="214" width="650" height="413" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,226 v389" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="246" class="table">products</text><line x1="772" y1="257" x2="1390" y2="257" stroke="#d7dee8"/>
+<text x="776" y="279" class="field" style="fill:#334155;font-weight:400">name   VARCHAR(200)</text>
+<text x="776" y="304" class="field" style="fill:#334155;font-weight:400">slug   VARCHAR(220)   [UQ]</text>
+<text x="776" y="329" class="field" style="fill:#334155;font-weight:400">category   VARCHAR(80)</text>
+<text x="776" y="354" class="field" style="fill:#334155;font-weight:400">description   TEXT</text>
+<text x="776" y="379" class="field" style="fill:#334155;font-weight:400">price_minor   INTEGER</text>
+<text x="776" y="404" class="field" style="fill:#334155;font-weight:400">currency   VARCHAR(3)</text>
+<text x="776" y="429" class="field" style="fill:#334155;font-weight:400">is_returnable   BOOLEAN</text>
+<text x="776" y="454" class="field" style="fill:#334155;font-weight:400">is_active   BOOLEAN</text>
+<text x="776" y="479" class="field" style="fill:#334155;font-weight:400">image_emoji   VARCHAR(8)</text>
+<text x="776" y="504" class="field" style="fill:#334155;font-weight:400">image_url   VARCHAR(300) NULL</text>
+<text x="776" y="529" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="554" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="579" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="603" class="keys">UNIQUE (slug)</text>
+<rect x="754" y="651" width="650" height="288" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,663 v264" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="683" class="table">product_variants</text><line x1="772" y1="694" x2="1390" y2="694" stroke="#d7dee8"/>
+<text x="776" y="716" class="field" style="fill:#255c9a;font-weight:700">product_id   UUID   [FK→products.id]</text>
+<text x="776" y="741" class="field" style="fill:#334155;font-weight:400">sku   VARCHAR(64)   [UQ]</text>
+<text x="776" y="766" class="field" style="fill:#334155;font-weight:400">size   VARCHAR(16)</text>
+<text x="776" y="791" class="field" style="fill:#334155;font-weight:400">color   VARCHAR(32)</text>
+<text x="776" y="816" class="field" style="fill:#334155;font-weight:400">is_active   BOOLEAN</text>
+<text x="776" y="841" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="866" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="891" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="915" class="keys">UNIQUE (sku)</text>
+<rect x="754" y="963" width="650" height="238" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,975 v214" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="995" class="table">inventory</text><line x1="772" y1="1006" x2="1390" y2="1006" stroke="#d7dee8"/>
+<text x="776" y="1028" class="field" style="fill:#255c9a;font-weight:700">variant_id   UUID   [FK→product_variants.id, UQ]</text>
+<text x="776" y="1053" class="field" style="fill:#334155;font-weight:400">available   INTEGER</text>
+<text x="776" y="1078" class="field" style="fill:#334155;font-weight:400">reserved   INTEGER</text>
+<text x="776" y="1103" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="1128" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="1153" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="1177" class="keys">UNIQUE (variant_id)</text>
+<rect x="754" y="1225" width="650" height="463" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,1237 v439" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="1257" class="table">orders</text><line x1="772" y1="1268" x2="1390" y2="1268" stroke="#d7dee8"/>
+<text x="776" y="1290" class="field" style="fill:#334155;font-weight:400">order_number   VARCHAR(24)   [UQ]</text>
+<text x="776" y="1315" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="776" y="1340" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="776" y="1365" class="field" style="fill:#334155;font-weight:400">total_minor   INTEGER</text>
+<text x="776" y="1390" class="field" style="fill:#334155;font-weight:400">currency   VARCHAR(3)</text>
+<text x="776" y="1415" class="field" style="fill:#334155;font-weight:400">placed_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="1440" class="field" style="fill:#334155;font-weight:400">delivered_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="776" y="1465" class="field" style="fill:#334155;font-weight:400">cancelled_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="776" y="1490" class="field" style="fill:#334155;font-weight:400">cancel_reason   VARCHAR(300) NULL</text>
+<text x="776" y="1515" class="field" style="fill:#334155;font-weight:400">shipping_address   TEXT</text>
+<text x="776" y="1540" class="field" style="fill:#334155;font-weight:400">version   INTEGER</text>
+<text x="776" y="1565" class="field" style="fill:#334155;font-weight:400">notes   TEXT NULL</text>
+<text x="776" y="1590" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="1615" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="1640" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="1664" class="keys">UNIQUE (order_number)</text>
+<rect x="754" y="1712" width="650" height="391" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,1724 v367" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="1744" class="table">order_items</text><line x1="772" y1="1755" x2="1390" y2="1755" stroke="#d7dee8"/>
+<text x="776" y="1777" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID   [FK→orders.id]</text>
+<text x="776" y="1802" class="field" style="fill:#255c9a;font-weight:700">product_id   UUID   [FK→products.id]</text>
+<text x="776" y="1827" class="field" style="fill:#255c9a;font-weight:700">variant_id   UUID   [FK→product_variants.id]</text>
+<text x="776" y="1852" class="field" style="fill:#334155;font-weight:400">quantity   INTEGER</text>
+<text x="776" y="1877" class="field" style="fill:#334155;font-weight:400">unit_price_minor   INTEGER</text>
+<text x="776" y="1902" class="field" style="fill:#334155;font-weight:400">line_total_minor   INTEGER</text>
+<text x="776" y="1927" class="field" style="fill:#334155;font-weight:400">product_name   VARCHAR(200)</text>
+<text x="776" y="1952" class="field" style="fill:#334155;font-weight:400">sku   VARCHAR(64)</text>
+<text x="776" y="1977" class="field" style="fill:#334155;font-weight:400">size   VARCHAR(16)</text>
+<text x="776" y="2002" class="field" style="fill:#334155;font-weight:400">color   VARCHAR(32)</text>
+<text x="776" y="2027" class="field" style="fill:#334155;font-weight:400">is_returnable   BOOLEAN</text>
+<text x="776" y="2052" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="2077" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="754" y="2127" width="650" height="363" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,2139 v339" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="2159" class="table">payments</text><line x1="772" y1="2170" x2="1390" y2="2170" stroke="#d7dee8"/>
+<text x="776" y="2192" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID   [FK→orders.id]</text>
+<text x="776" y="2217" class="field" style="fill:#334155;font-weight:400">method   VARCHAR(16)</text>
+<text x="776" y="2242" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="776" y="2267" class="field" style="fill:#334155;font-weight:400">amount_minor   INTEGER</text>
+<text x="776" y="2292" class="field" style="fill:#334155;font-weight:400">currency   VARCHAR(3)</text>
+<text x="776" y="2317" class="field" style="fill:#334155;font-weight:400">provider_reference   VARCHAR(80) NULL   [UQ]</text>
+<text x="776" y="2342" class="field" style="fill:#334155;font-weight:400">failure_reason   VARCHAR(300) NULL</text>
+<text x="776" y="2367" class="field" style="fill:#334155;font-weight:400">paid_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="776" y="2392" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="2417" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="2442" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="2466" class="keys">UNIQUE (provider_reference)</text>
+<rect x="754" y="2514" width="650" height="410" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,2526 v386" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="2546" class="table">shipments</text><line x1="772" y1="2557" x2="1390" y2="2557" stroke="#d7dee8"/>
+<text x="776" y="2579" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID   [FK→orders.id, UQ]</text>
+<text x="776" y="2604" class="field" style="fill:#334155;font-weight:400">carrier   VARCHAR(60)</text>
+<text x="776" y="2629" class="field" style="fill:#334155;font-weight:400">tracking_number   VARCHAR(64)   [UQ]</text>
+<text x="776" y="2654" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="776" y="2679" class="field" style="fill:#334155;font-weight:400">eta   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="776" y="2704" class="field" style="fill:#334155;font-weight:400">last_update_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="2729" class="field" style="fill:#334155;font-weight:400">delay_reason   VARCHAR(300) NULL</text>
+<text x="776" y="2754" class="field" style="fill:#334155;font-weight:400">failed_attempts   INTEGER</text>
+<text x="776" y="2779" class="field" style="fill:#334155;font-weight:400">pickup_point   VARCHAR(200) NULL</text>
+<text x="776" y="2804" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="2829" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="2854" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="2878" class="keys">UNIQUE (order_id)</text>
+<text x="776" y="2900" class="keys">UNIQUE (tracking_number)</text>
+<rect x="754" y="2948" width="650" height="360" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,2960 v336" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="2980" class="table">delivery_events</text><line x1="772" y1="2991" x2="1390" y2="2991" stroke="#d7dee8"/>
+<text x="776" y="3013" class="field" style="fill:#255c9a;font-weight:700">shipment_id   UUID   [FK→shipments.id, UQ]</text>
+<text x="776" y="3038" class="field" style="fill:#334155;font-weight:400">external_event_id   VARCHAR(100)   [UQ]</text>
+<text x="776" y="3063" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="776" y="3088" class="field" style="fill:#334155;font-weight:400">occurred_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="3113" class="field" style="fill:#334155;font-weight:400">received_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="3138" class="field" style="fill:#334155;font-weight:400">reason   VARCHAR(300) NULL</text>
+<text x="776" y="3163" class="field" style="fill:#334155;font-weight:400">location   VARCHAR(160) NULL</text>
+<text x="776" y="3188" class="field" style="fill:#334155;font-weight:400">sequence   INTEGER   [UQ]</text>
+<text x="776" y="3213" class="field" style="fill:#334155;font-weight:400">payload   JSONB NULL</text>
+<text x="776" y="3238" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="776" y="3262" class="keys">UNIQUE (external_event_id)</text>
+<text x="776" y="3284" class="keys">UNIQUE (shipment_id, sequence)</text>
+<rect x="754" y="3332" width="650" height="241" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,3344 v217" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="3364" class="table">order_events</text><line x1="772" y1="3375" x2="1390" y2="3375" stroke="#d7dee8"/>
+<text x="776" y="3397" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID   [FK→orders.id]</text>
+<text x="776" y="3422" class="field" style="fill:#334155;font-weight:400">event_type   VARCHAR(40)</text>
+<text x="776" y="3447" class="field" style="fill:#334155;font-weight:400">description   VARCHAR(400)</text>
+<text x="776" y="3472" class="field" style="fill:#334155;font-weight:400">actor   VARCHAR(40)</text>
+<text x="776" y="3497" class="field" style="fill:#334155;font-weight:400">payload   JSONB NULL</text>
+<text x="776" y="3522" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="3547" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="754" y="3597" width="650" height="291" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M761,3609 v267" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<text x="776" y="3629" class="table">notifications</text><line x1="772" y1="3640" x2="1390" y2="3640" stroke="#d7dee8"/>
+<text x="776" y="3662" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="776" y="3687" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID NULL   [FK→orders.id]</text>
+<text x="776" y="3712" class="field" style="fill:#334155;font-weight:400">event_type   VARCHAR(40)</text>
+<text x="776" y="3737" class="field" style="fill:#334155;font-weight:400">title   VARCHAR(160)</text>
+<text x="776" y="3762" class="field" style="fill:#334155;font-weight:400">body   VARCHAR(500)</text>
+<text x="776" y="3787" class="field" style="fill:#334155;font-weight:400">payload   JSONB NULL</text>
+<text x="776" y="3812" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="776" y="3837" class="field" style="fill:#334155;font-weight:400">read_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="776" y="3862" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="1464" y="170" width="650" height="26" rx="8" fill="#b45309"/><text x="1478" y="189" class="group">RETURNS &amp; SUPPORT</text>
+<rect x="1464" y="214" width="650" height="413" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M1471,226 v389" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+<text x="1486" y="246" class="table">returns</text><line x1="1482" y1="257" x2="2100" y2="257" stroke="#d7dee8"/>
+<text x="1486" y="279" class="field" style="fill:#334155;font-weight:400">return_number   VARCHAR(24)   [UQ]</text>
+<text x="1486" y="304" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID   [FK→orders.id]</text>
+<text x="1486" y="329" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="1486" y="354" class="field" style="fill:#334155;font-weight:400">type   VARCHAR(16)</text>
+<text x="1486" y="379" class="field" style="fill:#334155;font-weight:400">reason   VARCHAR(300)</text>
+<text x="1486" y="404" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="1486" y="429" class="field" style="fill:#334155;font-weight:400">pickup_slot   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="1486" y="454" class="field" style="fill:#334155;font-weight:400">pickup_address   TEXT NULL</text>
+<text x="1486" y="479" class="field" style="fill:#334155;font-weight:400">rejection_reason   VARCHAR(400) NULL</text>
+<text x="1486" y="504" class="field" style="fill:#334155;font-weight:400">admin_note   TEXT NULL</text>
+<text x="1486" y="529" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="1486" y="554" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="579" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="603" class="keys">UNIQUE (return_number)</text>
+<rect x="1464" y="651" width="650" height="216" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M1471,663 v192" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+<text x="1486" y="683" class="table">return_items</text><line x1="1482" y1="694" x2="2100" y2="694" stroke="#d7dee8"/>
+<text x="1486" y="716" class="field" style="fill:#255c9a;font-weight:700">return_id   UUID   [FK→returns.id]</text>
+<text x="1486" y="741" class="field" style="fill:#255c9a;font-weight:700">order_item_id   UUID   [FK→order_items.id]</text>
+<text x="1486" y="766" class="field" style="fill:#334155;font-weight:400">quantity   INTEGER</text>
+<text x="1486" y="791" class="field" style="fill:#334155;font-weight:400">product_name   VARCHAR(200)</text>
+<text x="1486" y="816" class="field" style="fill:#334155;font-weight:400">sku   VARCHAR(64)</text>
+<text x="1486" y="841" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="1464" y="891" width="650" height="485" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M1471,903 v461" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+<text x="1486" y="923" class="table">refunds</text><line x1="1482" y1="934" x2="2100" y2="934" stroke="#d7dee8"/>
+<text x="1486" y="956" class="field" style="fill:#334155;font-weight:400">refund_number   VARCHAR(24)   [UQ]</text>
+<text x="1486" y="981" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID   [FK→orders.id]</text>
+<text x="1486" y="1006" class="field" style="fill:#255c9a;font-weight:700">payment_id   UUID   [FK→payments.id]</text>
+<text x="1486" y="1031" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="1486" y="1056" class="field" style="fill:#334155;font-weight:400">amount_minor   INTEGER</text>
+<text x="1486" y="1081" class="field" style="fill:#334155;font-weight:400">currency   VARCHAR(3)</text>
+<text x="1486" y="1106" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="1486" y="1131" class="field" style="fill:#334155;font-weight:400">reference   VARCHAR(80) NULL   [UQ]</text>
+<text x="1486" y="1156" class="field" style="fill:#334155;font-weight:400">reason   VARCHAR(300) NULL</text>
+<text x="1486" y="1181" class="field" style="fill:#334155;font-weight:400">estimated_business_days   INTEGER</text>
+<text x="1486" y="1206" class="field" style="fill:#334155;font-weight:400">initiated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="1231" class="field" style="fill:#334155;font-weight:400">completed_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="1486" y="1256" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="1486" y="1281" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="1306" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="1330" class="keys">UNIQUE (reference)</text>
+<text x="1486" y="1352" class="keys">UNIQUE (refund_number)</text>
+<rect x="1464" y="1400" width="650" height="413" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M1471,1412 v389" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>
+<text x="1486" y="1432" class="table">support_tickets</text><line x1="1482" y1="1443" x2="2100" y2="1443" stroke="#d7dee8"/>
+<text x="1486" y="1465" class="field" style="fill:#334155;font-weight:400">ticket_number   VARCHAR(24)   [UQ]</text>
+<text x="1486" y="1490" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="1486" y="1515" class="field" style="fill:#255c9a;font-weight:700">order_id   UUID NULL   [FK→orders.id]</text>
+<text x="1486" y="1540" class="field" style="fill:#334155;font-weight:400">category   VARCHAR(48)</text>
+<text x="1486" y="1565" class="field" style="fill:#334155;font-weight:400">subject   VARCHAR(160)</text>
+<text x="1486" y="1590" class="field" style="fill:#334155;font-weight:400">message   TEXT</text>
+<text x="1486" y="1615" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(24)</text>
+<text x="1486" y="1640" class="field" style="fill:#334155;font-weight:400">admin_response   TEXT NULL</text>
+<text x="1486" y="1665" class="field" style="fill:#255c9a;font-weight:700">responded_by   UUID NULL   [FK→customers.id]</text>
+<text x="1486" y="1690" class="field" style="fill:#334155;font-weight:400">responded_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="1486" y="1715" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="1486" y="1740" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="1765" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="1486" y="1789" class="keys">UNIQUE (ticket_number)</text>
+<rect x="2174" y="170" width="650" height="26" rx="8" fill="#7c3aed"/><text x="2188" y="189" class="group">CHAT &amp; KNOWLEDGE BASE</text>
+<rect x="2174" y="214" width="650" height="216" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M2181,226 v192" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+<text x="2196" y="246" class="table">chat_sessions</text><line x1="2192" y1="257" x2="2810" y2="257" stroke="#d7dee8"/>
+<text x="2196" y="279" class="field" style="fill:#255c9a;font-weight:700">customer_id   UUID   [FK→customers.id]</text>
+<text x="2196" y="304" class="field" style="fill:#334155;font-weight:400">context   JSONB</text>
+<text x="2196" y="329" class="field" style="fill:#334155;font-weight:400">started_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="2196" y="354" class="field" style="fill:#334155;font-weight:400">last_activity_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="2196" y="379" class="field" style="fill:#334155;font-weight:400">is_active   BOOLEAN</text>
+<text x="2196" y="404" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="2174" y="454" width="650" height="291" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M2181,466 v267" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+<text x="2196" y="486" class="table">chat_messages</text><line x1="2192" y1="497" x2="2810" y2="497" stroke="#d7dee8"/>
+<text x="2196" y="519" class="field" style="fill:#255c9a;font-weight:700">session_id   UUID   [FK→chat_sessions.id]</text>
+<text x="2196" y="544" class="field" style="fill:#334155;font-weight:400">role   VARCHAR(16)</text>
+<text x="2196" y="569" class="field" style="fill:#334155;font-weight:400">text   TEXT</text>
+<text x="2196" y="594" class="field" style="fill:#334155;font-weight:400">intent   VARCHAR(40) NULL</text>
+<text x="2196" y="619" class="field" style="fill:#334155;font-weight:400">confidence   FLOAT NULL</text>
+<text x="2196" y="644" class="field" style="fill:#334155;font-weight:400">source_refs   JSONB NULL</text>
+<text x="2196" y="669" class="field" style="fill:#334155;font-weight:400">cards   JSONB NULL</text>
+<text x="2196" y="694" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="2196" y="719" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<rect x="2174" y="769" width="650" height="513" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M2181,781 v489" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+<text x="2196" y="801" class="table">uploaded_documents</text><line x1="2192" y1="812" x2="2810" y2="812" stroke="#d7dee8"/>
+<text x="2196" y="834" class="field" style="fill:#334155;font-weight:400">filename   VARCHAR(255)</text>
+<text x="2196" y="859" class="field" style="fill:#334155;font-weight:400">safe_filename   VARCHAR(255)</text>
+<text x="2196" y="884" class="field" style="fill:#334155;font-weight:400">stored_path   VARCHAR(500)</text>
+<text x="2196" y="909" class="field" style="fill:#334155;font-weight:400">content_type   VARCHAR(120)</text>
+<text x="2196" y="934" class="field" style="fill:#334155;font-weight:400">file_hash   VARCHAR(64)   [UQ]</text>
+<text x="2196" y="959" class="field" style="fill:#334155;font-weight:400">size_bytes   INTEGER</text>
+<text x="2196" y="984" class="field" style="fill:#334155;font-weight:400">version   INTEGER</text>
+<text x="2196" y="1009" class="field" style="fill:#334155;font-weight:400">status   VARCHAR(16)</text>
+<text x="2196" y="1034" class="field" style="fill:#334155;font-weight:400">error   TEXT NULL</text>
+<text x="2196" y="1059" class="field" style="fill:#255c9a;font-weight:700">uploaded_by   UUID NULL   [FK→customers.id]</text>
+<text x="2196" y="1084" class="field" style="fill:#334155;font-weight:400">page_count   INTEGER</text>
+<text x="2196" y="1109" class="field" style="fill:#334155;font-weight:400">chunk_count   INTEGER</text>
+<text x="2196" y="1134" class="field" style="fill:#334155;font-weight:400">indexed_at   TIMESTAMP WITH TIME ZONE NULL</text>
+<text x="2196" y="1159" class="field" style="fill:#255c9a;font-weight:700">superseded_by   UUID NULL   [FK→uploaded_documents.id]</text>
+<text x="2196" y="1184" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="2196" y="1209" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="2196" y="1234" class="field" style="fill:#334155;font-weight:400">updated_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="2196" y="1258" class="keys">UNIQUE (file_hash)</text>
+<rect x="2174" y="1306" width="650" height="288" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/><path d="M2181,1318 v264" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+<text x="2196" y="1338" class="table">document_chunks</text><line x1="2192" y1="1349" x2="2810" y2="1349" stroke="#d7dee8"/>
+<text x="2196" y="1371" class="field" style="fill:#255c9a;font-weight:700">document_id   UUID   [FK→uploaded_documents.id, UQ]</text>
+<text x="2196" y="1396" class="field" style="fill:#334155;font-weight:400">chunk_index   INTEGER   [UQ]</text>
+<text x="2196" y="1421" class="field" style="fill:#334155;font-weight:400">page_number   INTEGER NULL</text>
+<text x="2196" y="1446" class="field" style="fill:#334155;font-weight:400">text   TEXT</text>
+<text x="2196" y="1471" class="field" style="fill:#334155;font-weight:400">word_count   INTEGER</text>
+<text x="2196" y="1496" class="field" style="fill:#334155;font-weight:400">embedding_ref   VARCHAR(80) NULL</text>
+<text x="2196" y="1521" class="field" style="fill:#334155;font-weight:400">created_at   TIMESTAMP WITH TIME ZONE</text>
+<text x="2196" y="1546" class="field" style="fill:#0f766e;font-weight:700">id   UUID   [PK]</text>
+<text x="2196" y="1570" class="keys">UNIQUE (document_id, chunk_index)</text>
+<rect x="44" y="3914" width="2780" height="76" rx="12" fill="white" stroke="#d7dee8" stroke-width="2"/>
+<text x="64" y="3941" class="foot"><tspan style="font-weight:700;fill:#0f766e">PK</tspan> Primary key  ·  <tspan style="font-weight:700;fill:#255c9a">FK→table.column</tspan> Foreign key  ·  <tspan style="font-weight:700">UQ</tspan> Unique key  ·  NULL marks nullable columns</text>
+<text x="64" y="3969" class="keys">Connector arrows point from a referencing table toward its referenced table. UQ rows show compound unique constraints.</text></svg>

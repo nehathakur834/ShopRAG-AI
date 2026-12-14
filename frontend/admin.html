@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>ShopAssist — admin</title>
+  <link rel="stylesheet" href="/css/styles.css?v=20261201-admin-overflow" />
+  <link rel="stylesheet" href="/css/store.css?v=20261214-store" />
+  <link rel="stylesheet" href="/css/admin.css?v=20261214-admin6" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <!-- Left rail -->
+    <aside class="admin-rail">
+      <a class="rail-brand" href="/" data-admin-storefront>
+        <span class="rail-mark" aria-hidden="true">SA</span>
+        <span class="rail-brand-text">
+          <strong>ShopAssist</strong>
+          <small>Operations</small>
+        </span>
+      </a>
+
+      <nav class="rail-nav" aria-label="Dashboard sections">
+        <span class="rail-label">Workspace</span>
+        <a class="rail-link is-active" href="#overview">Overview</a>
+        <a class="rail-link" href="#orders">Orders</a>
+        <a class="rail-link" href="#policies">Policy documents</a>
+        <a class="rail-link" href="#delivery">Delivery updates</a>
+        <a class="rail-link" href="#after-sales">Returns and refunds</a>
+        <a class="rail-link" href="#tickets">Support tickets</a>
+      </nav>
+
+      <div class="rail-foot">
+        <a class="rail-storefront" href="/" data-admin-storefront>Open storefront →</a>
+        <p>Demo environment. No real payments or carriers.</p>
+      </div>
+    </aside>
+
+    <!-- Right side -->
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div class="topbar-title">
+          <span class="topbar-dot" aria-hidden="true"></span>
+          <span>Admin console</span>
+        </div>
+        <div class="header-actions">
+          <div class="user-chip" id="adminChip" hidden>
+            <span class="avatar" aria-hidden="true">A</span>
+            <span class="user-name" id="adminName"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="adminLogout">Sign out</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="adminLoginBtn">Sign in as admin</button>
+        </div>
+      </header>
+
+      <main class="admin-shell">
+        <div class="admin-gate" id="adminGate">
+          <span class="gate-badge" aria-hidden="true">Admin</span>
+          <h1>Administrator sign-in required</h1>
+          <p class="muted">Use <code>admin@demo.test</code> and the demo OTP <code>123456</code>. Every admin endpoint enforces the role server-side.</p>
+          <button type="button" class="btn btn-primary" id="gateLogin">Sign in</button>
+        </div>
+
+        <div id="adminContent" hidden>
+          <section class="admin-hero" id="overview">
+            <div>
+              <p class="eyebrow">Live operations</p>
+              <h1>Operations dashboard</h1>
+              <p class="muted" id="adminUpdated">Loading…</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="refreshDashboard">Refresh data</button>
+          </section>
+
+          <section class="metrics" id="metrics" aria-live="polite"></section>
+
+          <div class="admin-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Recent events</h2>
+                <span class="pill" id="activeChatsPill">Active chats: —</span>
+              </div>
+              <div id="recentEvents" class="event-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Chatbot analytics</h2>
+                <span class="pill" id="analyticsWindow">7 days</span>
+              </div>
+              <div id="analyticsBody"></div>
+            </section>
+          </div>
+
+          <section class="panel" id="orders">
+            <div class="panel-head">
+              <h2>Orders</h2>
+              <form class="inline-form" id="orderFilterForm">
+                <input type="search" id="adminOrderSearch" placeholder="Order number or email" maxlength="120" />
+                <select id="adminOrderStatus">
+                  <option value="">All statuses</option>
+                  <option>PENDING</option><option>CONFIRMED</option><option>PROCESSING</option>
+                  <option>PACKED</option><option>SHIPPED</option><option>OUT_FOR_DELIVERY</option>
+                  <option>DELIVERED</option><option>DELAYED</option><option>CANCELLED</option><option>FAILED</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+              </form>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th>Tracking</th><th>Placed</th></tr>
+                </thead>
+                <tbody id="adminOrdersBody"></tbody>
+              </table>
+            </div>
+            <p class="muted" id="adminOrdersMeta"></p>
+          </section>
+
+          <div class="admin-grid">
+            <section class="panel" id="policies">
+              <div class="panel-head">
+                <h2>Policy documents</h2>
+                <button type="button" class="btn btn-sm btn-secondary" id="reindexAll">Rebuild index</button>
+              </div>
+              <form id="uploadForm" class="stack">
+                <label class="field">
+                  <span>Upload PDF, DOCX, TXT or CSV (max 10 MB)</span>
+                  <input type="file" id="uploadFile" accept=".pdf,.docx,.txt,.csv" required />
+                </label>
+                <button type="submit" class="btn btn-primary btn-sm">Upload and index</button>
+              </form>
+              <div id="documentList" class="doc-list"></div>
+            </section>
+
+            <section class="panel" id="delivery">
+              <div class="panel-head"><h2>Simulate a delivery update</h2></div>
+              <p class="muted">Writes a durable delivery event and pushes it to the customer's open page. Simulated.</p>
+              <form id="simulateForm" class="stack">
+                <label class="field">
+                  <span>Order</span>
+                  <select id="simulateOrder"></select>
+                </label>
+                <label class="field">
+                  <span>Shipment status</span>
+                  <select id="simulateStatus">
+                    <option>PICKED_UP</option>
+                    <option>IN_TRANSIT</option>
+                    <option selected>OUT_FOR_DELIVERY</option>
+                    <option>DELIVERED</option>
+                    <option>DELAYED</option>
+                    <option>FAILED_ATTEMPT</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Reason (optional)</span>
+                  <input type="text" id="simulateReason" maxlength="280" placeholder="Heavy rain at the destination hub" />
+                </label>
+                <button type="submit" class="btn btn-primary btn-sm">Send simulated update</button>
+              </form>
+              <p class="muted" id="simulateResult"></p>
+            </section>
+          </div>
+
+          <section class="panel" id="after-sales">
+            <div class="panel-head">
+              <h2>Returns and refunds</h2>
+              <button type="button" class="btn btn-sm btn-ghost" id="refreshAfterSales">Refresh</button>
+            </div>
+            <p class="muted">Approving a RETURN creates its refund; mark that refund completed only when the provider confirms it. Both steps are simulated in this demo.</p>
+            <div id="returnList" class="doc-list" aria-live="polite"></div>
+            <div id="refundList" class="doc-list" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" id="tickets">
+            <div class="panel-head"><h2>Support tickets</h2></div>
+            <div id="ticketList" class="ticket-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Login -->
+  <div class="modal-backdrop" id="adminLoginModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <div class="modal-head">
+        <h2 id="adminLoginTitle">Admin sign in</h2>
+        <button type="button" class="icon-btn" data-close="adminLoginModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminLoginForm" class="stack">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="adminEmail" value="admin@demo.test" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Send one-time code</button>
+        </form>
+        <form id="adminOtpForm" class="stack" hidden>
+          <p class="muted" id="adminOtpMessage"></p>
+          <label class="field">
+            <span>One-time code</span>
+            <input type="text" id="adminOtpCode" inputmode="numeric" maxlength="6" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Verify</button>
+        </form>
+        <p class="hint">Demo code: <strong>123456</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="/js/admin.js?v=20261214-admin-theme2" defer></script>
+</body>
+</html>

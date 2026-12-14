@@ -1,0 +1,3 @@
+{"event":"artifact_inspection","timestamp":"2026-12-01T04:37:08Z","source":"backend/data/index/meta.json + mapping.json + backend/data/uploads","status":"completed","documents":7,"chunks":8,"model":"sentence-transformers/all-MiniLM-L6-v2","dimension":384,"privacy":"aggregated filenames/counts only; UUIDs and text omitted"}
+{"event":"runtime_retrieval_evaluation","timestamp":"2026-12-01T04:37:08Z","status":"not_run","reason":"Python runtime dependencies unavailable and API not running","query":null,"scores":null,"retrieved_sources":null}
+{"event":"openai_answer_evaluation","timestamp":"2026-12-01T04:37:08Z","status":"not_run","reason":"No API request was made; key/configuration not inspected or logged","answer":null,"citations":null}

@@ -1,0 +1,37 @@
+{
+  "audit_date": "2026-12-01",
+  "scope": "static inventory of source/configuration and on-disk RAG artifacts",
+  "application": {
+    "frontend": "Vanilla JavaScript storefront and admin",
+    "backend": "FastAPI with SQLAlchemy async PostgreSQL sessions",
+    "vector_search": "Local FAISS IndexFlatIP",
+    "embedding_backends": ["Sentence Transformers all-MiniLM-L6-v2", "deterministic 384-dimensional hash fallback"],
+    "openai": "Optional Chat Completions policy answer rewriter; not embedding provider or retriever",
+    "pgvector_found_in_source": false
+  },
+  "ingestion_code_support": ["PDF via PyMuPDF", "DOCX via python-docx", "TXT", "CSV"],
+  "chunk_configuration_defaults": {"words": 350, "overlap_words": 50},
+  "retrieval_configuration_defaults": {"top_k": 4, "relevance_threshold": 0.3},
+  "database_model_tables": [
+    "customers", "customer_addresses", "auth_sessions", "otp_challenges", "ws_tickets",
+    "products", "product_variants", "inventory", "orders", "order_items", "payments",
+    "shipments", "delivery_events", "order_events", "returns", "return_items", "refunds",
+    "support_tickets", "chat_sessions", "chat_messages", "uploaded_documents", "document_chunks",
+    "notifications", "outbox", "audit_logs", "idempotency_keys"
+  ],
+  "privacy_review": {
+    "generated_artifacts_include_customer_rows": false,
+    "generated_artifacts_include_credentials": false,
+    "generated_artifacts_include_chunk_text": false,
+    "generated_artifacts_include_document_or_chunk_uuids": false
+  },
+  "runtime_environment": {
+    "repository_venv_python_target_exists": false,
+    "system_python": "3.13",
+    "required_modules_missing_from_system_python": ["pytest", "faiss", "numpy", "sqlalchemy", "fastapi", "sentence_transformers"],
+    "api_8000_responded": false,
+    "api_8001_responded": false,
+    "runtime_database_state": "not checked; runtime dependencies unavailable"
+  },
+  "evidence_limit": "Inventory is source/disk inspection. It does not prove live database rows, API behavior, FAISS loadability, embedding inference, retrieval quality, or OpenAI availability."
+}

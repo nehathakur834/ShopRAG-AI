@@ -1,0 +1,44 @@
+erDiagram
+  CUSTOMERS ||--o{ CUSTOMER_ADDRESSES : has
+  CUSTOMERS ||--o{ AUTH_SESSIONS : authenticates
+  AUTH_SESSIONS ||--o{ WS_TICKETS : authorizes
+  CUSTOMERS ||--o{ OTP_CHALLENGES : verifies
+  CUSTOMERS ||--o{ ORDERS : places
+  CUSTOMERS ||--o{ CHAT_SESSIONS : starts
+  CHAT_SESSIONS ||--o{ CHAT_MESSAGES : contains
+  CUSTOMERS ||--o{ UPLOADED_DOCUMENTS : uploads
+  UPLOADED_DOCUMENTS ||--o{ DOCUMENT_CHUNKS : splits_into
+  UPLOADED_DOCUMENTS ||--o{ UPLOADED_DOCUMENTS : supersedes
+  PRODUCTS ||--o{ PRODUCT_VARIANTS : offers
+  PRODUCT_VARIANTS ||--|| INVENTORY : stocks
+  ORDERS ||--|{ ORDER_ITEMS : contains
+  PRODUCTS ||--o{ ORDER_ITEMS : referenced_by
+  PRODUCT_VARIANTS ||--o{ ORDER_ITEMS : selected_as
+  ORDERS ||--o{ PAYMENTS : paid_by
+  ORDERS ||--o| SHIPMENTS : ships
+  SHIPMENTS ||--o{ DELIVERY_EVENTS : records
+  ORDERS ||--o{ ORDER_EVENTS : changes
+  ORDERS ||--o{ RETURNS : may_have
+  CUSTOMERS ||--o{ RETURNS : requests
+  RETURNS ||--o{ RETURN_ITEMS : includes
+  ORDER_ITEMS ||--o{ RETURN_ITEMS : returned_item
+  ORDERS ||--o{ REFUNDS : may_have
+  PAYMENTS ||--o{ REFUNDS : refunded_from
+  CUSTOMERS ||--o{ REFUNDS : receives
+  CUSTOMERS ||--o{ SUPPORT_TICKETS : creates
+  CUSTOMERS ||--o{ SUPPORT_TICKETS : replies_to
+  ORDERS ||--o{ SUPPORT_TICKETS : concerns
+  CUSTOMERS ||--o{ NOTIFICATIONS : receives
+  ORDERS ||--o{ NOTIFICATIONS : relates_to
+  CUSTOMERS ||--o{ OUTBOX : targeted_to
+  CUSTOMERS ||--o{ IDEMPOTENCY_KEYS : scopes
+  CUSTOMERS ||--o{ AUDIT_LOGS : acts
+
+  DOCUMENT_CHUNKS {
+    uuid id PK
+    uuid document_id FK
+    int chunk_index
+    int page_number
+    text text
+    string embedding_ref "not a vector column"
+  }

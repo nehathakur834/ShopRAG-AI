@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>ShopAssist — AI e-commerce assistant</title>
+  <link rel="stylesheet" href="/css/styles.css?v=20261214-store" />
+  <link rel="stylesheet" href="/css/store.css?v=20261214-store" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to catalogue</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" data-view="home">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span class="brand-text">
+          <span class="brand-name">ShopAssist</span>
+          <span class="brand-sub">AI storefront</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <button type="button" class="nav-item is-active" data-view="home">Home</button>
+        <button type="button" class="nav-item" data-view="products">Products</button>
+        <button type="button" class="nav-item" data-view="categories">Categories</button>
+        <button type="button" class="nav-item nav-item-ai" data-view="assistant">
+          <span class="ai-dot" aria-hidden="true"></span>AI Shopping Assistant
+        </button>
+        <button type="button" class="nav-item" data-view="orders">My Orders</button>
+        <button type="button" class="nav-item" data-view="cart">
+          Shopping Cart<span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">My Profile</button>
+        <a class="nav-item" id="adminLink" href="/admin.html" hidden>Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn header-icon" id="notifBtn" aria-label="Notifications" hidden>
+          <span aria-hidden="true">&#128276;</span><span class="badge" id="notifCount" hidden>0</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="loginBtn">Sign in</button>
+        <div class="user-chip" id="userChip" hidden>
+          <button type="button" class="avatar" id="profileAvatar" aria-label="View profile" aria-haspopup="dialog" aria-controls="profileModal">?</button>
+          <button type="button" class="user-name" id="userName"></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-wrap" id="mobileNavWrap" hidden>
+      <button type="button" class="m-nav-item" data-view="home">Home</button>
+      <button type="button" class="m-nav-item" data-view="products">Products</button>
+      <button type="button" class="m-nav-item" data-view="categories">Categories</button>
+      <button type="button" class="m-nav-item" data-view="assistant">AI Shopping Assistant</button>
+      <button type="button" class="m-nav-item" data-view="orders">My Orders</button>
+      <button type="button" class="m-nav-item" data-view="cart">Shopping Cart</button>
+      <button type="button" class="m-nav-item" data-view="profile">My Profile</button>
+      <button type="button" class="m-nav-item" id="ticketsBtn" hidden>My tickets</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Home -->
+    <section class="view" id="view-home" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI-powered e-commerce support</p>
+          <h1 id="homeTitle">Ask once. Get an answer grounded in your store policies.</h1>
+          <p class="hero-sub">
+            Track a shipment, check a payment, review a refund or start a return. Policy answers
+            come from the uploaded documents, with citations.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="heroChatBtn">Open the assistant</button>
+            <button type="button" class="btn btn-secondary btn-lg" data-view="products">Browse products</button>
+          </div>
+          <ul class="hero-points">
+            <li>Grounded answers with sources</li>
+            <li>Your orders stay private</li>
+            <li>Simulated carrier data, clearly labelled</li>
+          </ul>
+        </div>
+        <div class="hero-panel" aria-hidden="true">
+          <div class="chat-preview">
+            <div class="chat-preview-head"><span class="dot"></span> ShopAssist</div>
+            <div class="bubble bubble-user">Where is my latest order?</div>
+            <div class="bubble bubble-bot">Order ORD-100003 is Shipped · Delhivery SATRK900003 · ETA in 2 days.</div>
+            <div class="bubble bubble-user">Can I return an item after five days?</div>
+            <div class="bubble bubble-bot">Yes — returns_policy.txt, page 1: within 7 calendar days of delivery…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value" id="statProducts">—</span>
+          <span class="stat-label">Products in the catalogue</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statCategories">6</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">RAG</span>
+          <span class="stat-label">Policy answers with citations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Live</span>
+          <span class="stat-label">Delivery updates over one socket</span>
+        </div>
+      </div>
+
+      <section class="band" aria-labelledby="featuredTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Popular now</p>
+            <h2 id="featuredTitle">Featured products</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-view="products">See all products</button>
+        </div>
+        <div class="product-grid product-grid-featured" id="featuredGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="trust" aria-label="What ShopAssist does">
+        <article class="trust-card">
+          <span class="trust-icon" aria-hidden="true">&#128274;</span>
+          <h3>Personal order support</h3>
+          <p>Ask about orders, payments, refunds and tickets. Account details stay private to the signed-in customer.</p>
+        </article>
+        <article class="trust-card">
+          <span class="trust-icon" aria-hidden="true">&#128218;</span>
+          <h3>AI answers grounded in policy</h3>
+          <p>The assistant finds the relevant passage in the uploaded return, delivery and refund policies and cites it.</p>
+        </article>
+        <article class="trust-card">
+          <span class="trust-icon" aria-hidden="true">&#128666;</span>
+          <h3>Live delivery updates</h3>
+          <p>Status changes arrive over a websocket, so a customer can follow progress without a refresh.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- Products -->
+    <section class="view" id="view-products" hidden>
+      <div class="catalog" id="catalog">
+        <div class="section-head section-head-stack">
+          <div>
+            <p class="eyebrow">Catalogue</p>
+            <h2>All products</h2>
+            <p class="muted" id="catalogSummary">Loading products…</p>
+          </div>
+          <div class="sort-wrap">
+            <label class="field field-inline">
+              <span>Sort</span>
+              <select id="sortSelect">
+                <option value="featured">Store order</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <form class="filters" id="filterForm">
+          <label class="field">
+            <span>Search</span>
+            <input type="search" id="filterQuery" placeholder="linen shirt" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="filterCategory">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Max price (₹)</span>
+            <input type="number" id="filterMaxPrice" min="1" step="1" placeholder="2000" />
+          </label>
+          <label class="check">
+            <input type="checkbox" id="filterInStock" />
+            <span>In stock only</span>
+          </label>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="filterReset">Reset</button>
+          </div>
+        </form>
+        <p class="hint">Sorting happens on this page only. The API has no sort parameter.</p>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <p class="empty" id="productEmpty" hidden>No products match those filters.</p>
+        <div class="pager" id="catalogPager"></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="view" id="view-categories" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Browse</p>
+          <h2>Categories</h2>
+          <p class="muted">Pick a category to filter the catalogue.</p>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- Assistant -->
+    <section class="view" id="view-assistant" hidden>
+      <div class="assistant-hero">
+        <div>
+          <p class="eyebrow">AI Shopping Assistant</p>
+          <h2>One assistant for orders, payments, returns and policy.</h2>
+          <p class="muted">
+            The assistant reads your account records for your own orders. Policy answers use the
+            uploaded documents and show their sources. It cannot browse products you do not have.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="assistantOpenBtn">Open the chat</button>
+            <button type="button" class="btn btn-secondary" data-view="products">Browse products</button>
+          </div>
+          <p class="hint">Sign in to ask about your own orders. Sign out to ask policy questions only.</p>
+        </div>
+        <div class="assistant-cards">
+          <div class="mini-card"><strong>Order status</strong><span>“Where is my latest order?”</span></div>
+          <div class="mini-card"><strong>Payments</strong><span>“What is my payment status?”</span></div>
+          <div class="mini-card"><strong>Returns</strong><span>“Can I return an item after five days?”</span></div>
+          <div class="mini-card"><strong>Catalogue</strong><span>“Show products under ₹1000”</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders -->
+    <section class="view" id="view-orders" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2>My Orders</h2>
+          <p class="muted">Select an order to see items, payment, shipment and the tracking timeline.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="ordersRefresh">Refresh</button>
+      </div>
+      <div id="ordersViewBody" aria-live="polite"></div>
+    </section>
+
+    <!-- Cart -->
+    <section class="view" id="view-cart" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Checkout</p>
+          <h2>Shopping Cart</h2>
+        </div>
+      </div>
+      <div class="notice-card">
+        <h3>Cart and checkout are not available</h3>
+        <p>
+          This demo storefront has no cart, checkout or order-creation API. I did not invent one,
+          and I did not show fake totals. Browsing, product details and AI support work.
+        </p>
+        <p class="muted">
+          To see real orders, sign in as a demo customer. The seeded account has orders you can
+          open, cancel and return.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-view="products">Browse products</button>
+          <button type="button" class="btn btn-secondary" data-view="orders">See my orders</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="view" id="view-profile" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2>My Profile</h2>
+          <p class="muted">Details come from your signed-in account. The API has no profile-edit endpoint.</p>
+        </div>
+      </div>
+      <div id="profileViewBody" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">ShopAssist</p>
+        <p class="muted">Demo storefront. No real payments, carriers or customer data.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/docs">API docs</a>
+        <a href="/admin.html">Admin dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat -->
+  <button type="button" class="chat-launcher" id="chatLauncher" aria-expanded="false" aria-controls="chatPanel">
+    <span class="launcher-icon" aria-hidden="true">&#128172;</span>
+    <span class="chat-launcher-text">Ask AI</span>
+  </button>
+
+  <section class="chat-panel" id="chatPanel" aria-label="ShopAssist chat" hidden>
+    <header class="chat-head">
+      <div class="chat-head-main">
+        <span class="chat-avatar" aria-hidden="true">AI</span>
+        <div>
+          <strong>ShopAssist</strong>
+          <span class="chat-status" id="chatStatus">Sign in for account answers</span>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="chatClose" aria-label="Close chat">&#10005;</button>
+    </header>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+    <div class="suggestions" id="chatSuggestions"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Message</label>
+      <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Ask about an order, payment, return or policy…"></textarea>
+      <button type="submit" class="btn btn-primary chat-send" id="chatSend">Send</button>
+    </form>
+    <p class="chat-note">Answers use your account records and uploaded policies. Carrier data is simulated.</p>
+  </section>
+
+  <!-- Product detail -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="productTitle">
+      <div class="modal-head">
+        <h2 id="productTitle">Product</h2>
+        <button type="button" class="icon-btn" data-close="productModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body" id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- Login -->
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <div class="modal login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="login-split">
+        <div class="login-aside">
+          <span class="brand-mark" aria-hidden="true">SA</span>
+          <h2>Welcome back</h2>
+          <p>Sign in to see your orders, track deliveries and start a return. Policy questions work without an account.</p>
+          <ul class="login-points">
+            <li>Private order details</li>
+            <li>Live delivery updates</li>
+            <li>Return and ticket history</li>
+          </ul>
+        </div>
+        <div class="login-main">
+          <div class="modal-head">
+            <h2 id="loginTitle">Sign in</h2>
+            <button type="button" class="icon-btn" data-close="loginModal" aria-label="Close">&#10005;</button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm" class="stack">
+              <label class="field">
+                <span>Email</span>
+                <input type="email" id="loginEmail" required autocomplete="username" placeholder="you@example.com" />
+              </label>
+              <button type="submit" class="btn btn-primary" id="loginSubmit">Send one-time code</button>
+            </form>
+            <form id="otpForm" class="stack" hidden>
+              <p class="muted" id="otpMessage"></p>
+              <label class="field">
+                <span>One-time code</span>
+                <input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+              </label>
+              <button type="submit" class="btn btn-primary" id="otpSubmit">Verify and continue</button>
+              <button type="button" class="link-btn" id="otpBack">Use a different email</button>
+            </form>
+            <div class="demo-block">
+              <p class="demo-title">Demo accounts</p>
+              <button type="button" class="demo-chip" data-demo-email="customer1@demo.test">Customer · customer1@demo.test</button>
+              <button type="button" class="demo-chip" data-demo-email="admin@demo.test">Admin · admin@demo.test</button>
+              <p class="hint">The demo one-time code is <strong>123456</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer profile -->
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="modal-head">
+        <h2 id="profileTitle">My profile</h2>
+        <button type="button" class="icon-btn" data-close="profileModal" aria-label="Close profile">&#10005;</button>
+      </div>
+      <div class="modal-body" id="profileBody" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Sign out confirmation -->
+  <div class="modal-backdrop" id="logoutModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle" aria-describedby="logoutMessage">
+      <div class="modal-head">
+        <h2 id="logoutTitle">Sign out?</h2>
+        <button type="button" class="icon-btn" data-close="logoutModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p id="logoutMessage">Are you sure you want to sign out of your ShopAssist account?</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="logoutModal">Stay signed in</button>
+          <button type="button" class="btn btn-danger" id="logoutConfirm">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders (legacy modal kept for chat actions) -->
+  <div class="modal-backdrop" id="ordersModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <div class="modal-head">
+        <h2 id="ordersTitle">My orders</h2>
+        <button type="button" class="icon-btn" data-close="ordersModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body" id="ordersBody"></div>
+    </div>
+  </div>
+
+  <!-- Support ticket history -->
+  <div class="modal-backdrop" id="ticketsModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="ticketsTitle">
+      <div class="modal-head">
+        <h2 id="ticketsTitle">My support tickets</h2>
+        <button type="button" class="icon-btn" data-close="ticketsModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" id="ticketsHint">Every ticket and the support response stay here. Add a follow-up to keep asking about the same ticket.</p>
+        <div id="ticketsBody" class="ticket-list" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order detail -->
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="modal-head">
+        <h2 id="orderTitle">Order</h2>
+        <button type="button" class="icon-btn" data-close="orderModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body" id="orderBody"></div>
+    </div>
+  </div>
+
+  <!-- Cancellation -->
+  <div class="modal-backdrop" id="cancelModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+      <div class="modal-head">
+        <h2 id="cancelTitle">Confirm cancellation</h2>
+        <button type="button" class="icon-btn" data-close="cancelModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <ul class="consequences" id="cancelConsequences"></ul>
+        <label class="check">
+          <input type="checkbox" id="cancelAcknowledge" />
+          <span>I understand this cancellation cannot be undone.</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="cancelModal">Keep order</button>
+          <button type="button" class="btn btn-danger" id="cancelConfirm" disabled>Cancel order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Return -->
+  <div class="modal-backdrop" id="returnModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="returnTitle">
+      <div class="modal-head">
+        <h2 id="returnTitle">Return or exchange</h2>
+        <button type="button" class="icon-btn" data-close="returnModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body" id="returnBody"></div>
+    </div>
+  </div>
+
+  <!-- Support ticket -->
+  <div class="modal-backdrop" id="ticketModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+      <div class="modal-head">
+        <h2 id="ticketTitle">Create support ticket</h2>
+        <button type="button" class="icon-btn" data-close="ticketModal" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <form id="ticketForm" class="stack">
+          <label class="field">
+            <span>Category</span>
+            <select id="ticketCategory">
+              <option value="ORDER_ISSUE">Order issue</option>
+              <option value="MISSING_ORDER">Missing order</option>
+              <option value="LOST_DELIVERY">Lost delivery</option>
+              <option value="PAYMENT_DISPUTE">Payment dispute</option>
+              <option value="REFUND_INVESTIGATION">Refund investigation</option>
+              <option value="HUMAN_SUPPORT">Human support</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Subject</span>
+            <input type="text" id="ticketSubject" maxlength="160" required />
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea id="ticketMessage" rows="4" maxlength="4000" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Submit ticket</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="notif-panel" id="notifPanel" hidden>
+    <div class="notif-head">
+      <strong>Updates</strong>
+      <button type="button" class="icon-btn" id="notifClose" aria-label="Close">&#10005;</button>
+    </div>
+    <div id="notifList" class="notif-list"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/js/app.js?v=20261214-store" defer></script>
+  <script src="/js/store.js?v=20261214-store" defer></script>
+</body>
+</html>

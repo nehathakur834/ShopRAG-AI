@@ -1,0 +1,29 @@
+SHOPASSIST LIVE — RETURNS AND EXCHANGE POLICY (SAMPLE)
+
+This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+
+1. Return window
+You may request a return within 7 calendar days of delivery. The count starts on the delivery date recorded by the carrier. Requests after the seventh day are rejected automatically by the return eligibility check.
+
+For example, a return requested on day 5 after delivery is inside the window and can be accepted if the item is eligible. A return requested on day 9 is outside the window.
+
+2. Item eligibility
+To be accepted, an item must be unused, unwashed and returned with its original tags, packaging and accessories. Items marked non-returnable on the product page are excluded. Non-returnable items include innerwear, opened beauty and personal-care products, perishable goods and gift cards.
+
+3. Reason for return
+A reason must be selected for every return: wrong size, damaged on arrival, defective, wrong item delivered, or changed my mind. Damaged or defective claims may require photographs, which support will request on the ticket.
+
+4. Pickup
+After a return request is reviewed, a pickup is scheduled for the next available slot. The pickup address is the original delivery address unless support approves a change. Pickup slots can be chosen up to 14 days ahead. The customer must hand over the parcel in secure packaging.
+
+5. Exchanges
+Exchanges are available for a different size or colour of the same product. An exchange is accepted only when the requested variant has enough stock. If the variant is out of stock, the customer may choose a return with a refund instead.
+
+6. Duplicate requests
+Only one active return is allowed per order item. Additional requests for quantity already included in an active return are rejected. If a request is rejected or cancelled, the item can be requested again while the window is still open.
+
+7. Inspection and approval
+Returned items are inspected at the warehouse. If the item fails inspection because it is used, damaged by the customer, or missing accessories, the return can be rejected and the item sent back. The rejection reason is recorded on the return.
+
+8. Refund after return
+An approved return creates a refund for the item value. Shipping fees are refunded only when the return is due to a defect or a wrong item. Refunds follow the refund policy timeline.

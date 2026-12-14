@@ -1,0 +1,56 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Database and backups
+*.db
+*.sqlite
+*.sqlite3
+backups/
+*.dump
+*.bak
+
+# Root-level local data
+/data/
+
+# Generated RAG index
+/backend/data/index/
+
+# Sensitive data
+/data/uploads/
+data/private/
+data/documents/
+*.pem
+*.key
+credentials.json
+service-account.json
+
+# Frontend
+node_modules/
+dist/
+build/
+.next/
+
+# Logs
+*.log
+logs/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Coverage
+.coverage
+htmlcov/

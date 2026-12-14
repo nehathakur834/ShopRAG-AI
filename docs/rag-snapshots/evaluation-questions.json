@@ -1,0 +1,26 @@
+{
+  "created": "2026-11-30",
+  "evaluation_mode": "questions with expected document targets; live retrieval not executed",
+  "questions": [
+    {"id": 1, "question": "How many days do I have to return an item?", "expected_sources": ["returns_policy.txt"]},
+    {"id": 2, "question": "What condition must a returned item be in?", "expected_sources": ["returns_policy.txt"]},
+    {"id": 3, "question": "Which items cannot be returned?", "expected_sources": ["returns_policy.txt"]},
+    {"id": 4, "question": "Can I exchange for another size?", "expected_sources": ["returns_policy.txt"]},
+    {"id": 5, "question": "When is return pickup scheduled?", "expected_sources": ["returns_policy.txt"]},
+    {"id": 6, "question": "When does a refund get created?", "expected_sources": ["refunds_policy.txt"]},
+    {"id": 7, "question": "How long do refunds take to reach the original payment method?", "expected_sources": ["refunds_policy.txt"]},
+    {"id": 8, "question": "Are refund timelines guaranteed?", "expected_sources": ["refunds_policy.txt"]},
+    {"id": 9, "question": "How are COD refunds processed?", "expected_sources": ["refunds_policy.txt"]},
+    {"id": 10, "question": "What happens if I was charged twice?", "expected_sources": ["refunds_policy.txt"]},
+    {"id": 11, "question": "How soon are orders dispatched after payment?", "expected_sources": ["shipping_policy.txt"]},
+    {"id": 12, "question": "How long does standard delivery take?", "expected_sources": ["shipping_policy.txt"]},
+    {"id": 13, "question": "Do you deliver to remote pin codes?", "expected_sources": ["shipping_policy.txt"]},
+    {"id": 14, "question": "When are Sunday orders processed?", "expected_sources": ["shipping_policy.txt"]},
+    {"id": 15, "question": "What does the warranty cover?", "expected_sources": ["warranty_policy.txt"]},
+    {"id": 16, "question": "How do I make a warranty claim?", "expected_sources": ["warranty_policy.txt"]},
+    {"id": 17, "question": "Can I cancel after my order has shipped?", "expected_sources": ["cancellation_policy.txt"]},
+    {"id": 18, "question": "What happens when I cancel a prepaid order before dispatch?", "expected_sources": ["cancellation_policy.txt", "refunds_policy.txt"]},
+    {"id": 19, "question": "Does the demo process real payments or ship real parcels?", "expected_sources": ["terms.txt"]},
+    {"id": 20, "question": "Can the chatbot approve my refund?", "expected_sources": ["terms.txt", "refunds_policy.txt"]}
+  ]
+}

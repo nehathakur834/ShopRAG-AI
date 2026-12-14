@@ -1,0 +1,24 @@
+SHOPASSIST LIVE — REFUND POLICY (SAMPLE)
+
+This is a sample policy for the ShopAssist Live demo store. It is synthetic and is not a real merchant's policy.
+
+1. When a refund is created
+A refund is created when a prepaid order is cancelled before dispatch, or when a return is approved. Refunds are not created automatically just because time has passed or because a customer asks in chat.
+
+2. Refund amount
+The refund amount equals the value of the cancelled or returned items. Original shipping charges are refunded only when the return is due to a defect, damage or a wrong item. Cash-on-delivery handling fees are not refunded.
+
+3. Refund timeline
+After approval, refunds are estimated to reach the original payment method within 5 to 7 business days. Banks and card networks can take additional time to post the credit. The estimated window is not a guarantee.
+
+4. Refund status
+A refund moves through these statuses: REQUESTED, APPROVED, PROCESSING, COMPLETED or REJECTED. A refund is marked COMPLETED only after the payment provider confirms settlement. The application never marks a refund complete merely because the estimated window has elapsed.
+
+5. Refund method
+UPI, card and netbanking refunds are sent to the original payment method. Cash-on-delivery refunds are processed by bank transfer after the customer provides verified bank details to support. Store credit is not offered in this demo.
+
+6. Failed or duplicate payments
+If a payment failed but money was debited, or if a customer sees two charges for one order, support must investigate with the payment provider. Chat cannot confirm or reverse a duplicate charge. A payment-dispute ticket is required.
+
+7. Reference number
+Every refund receives a refund number (format RFD-XXXXXX) and, once the provider accepts it, a provider reference. Customers can quote either number to support.
