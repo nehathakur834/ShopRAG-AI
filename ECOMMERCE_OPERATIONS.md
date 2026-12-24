@@ -32,23 +32,28 @@ ShopRAG-AI is a production-ready ecommerce support chatbot system with:
 ## 🔐 Authentication & Demo Logins
 
 ### Demo Login Credentials
-| Role | Email | OTP Code | Password (if OTP disabled) |
-|------|-------|----------|----------------------------|
-| Customer 1 | `customer1@demo.test` | `123456` | `Demo@12345` |
-| Customer 2 | `customer2@demo.test` | `123456` | `Demo@12345` |
-| Admin | `admin@demo.test` | `123456` | `Admin@12345` |
+
+These accounts are synthetic and local-only; the seed script creates them. Use
+the `DEMO_OTP_CODE` value from your `.env` for OTP login (see `.env.example`).
+OTP login is refused when `APP_ENV=production`.
+
+| Role | Email |
+|------|-------|
+| Customer 1 | `aaravsharma@demo.test` |
+| Other customers (2–200) | `<first><last>@demo.test`, e.g. `ananyasharma@demo.test` |
+| Admin | `admin@demo.test` |
 
 ### Authentication Flow
 ```bash
 # Get OTP challenge
 curl -X POST http://127.0.0.1:8000/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"customer1@demo.test"}'
+  -d '{"email":"aaravsharma@demo.test"}'
 
 # Verify OTP and get token
 curl -X POST http://127.0.0.1:8000/api/auth/verify-otp \
   -H 'Content-Type: application/json' \
-  -d '{"challenge_id":"CHALLENGE_ID", "code":"123456"}'
+  -d '{"challenge_id":"CHALLENGE_ID", "code":"<DEMO_OTP_CODE from .env>"}'
 
 # Use token in requests
 curl http://127.0.0.1:8000/api/auth/me \
@@ -231,7 +236,7 @@ PENDING → PROCESSING → CONFIRMED → PACKED → SHIPPED → OUT_FOR_DELIVERY
 
 ### Customers
 - **Total**: 201 customers
-- **Demo Customers**: `customer1@demo.test` to `customer200@demo.test`
+- **Demo Customers**: 200 seeded `<first><last>@demo.test` accounts, e.g. `aaravsharma@demo.test`
 - **Admin**: `admin@demo.test`
 
 ### Products & Inventory
@@ -388,4 +393,4 @@ cd ~/Desktop/shopassist-live/backend
 
 ---
 
-**Note**: This is a demo system with synthetic data. All policies, products, and orders are for demonstration purposes only. The system uses mock OTP (`123456`) and demo authentication flows that should be replaced in production.
+**Note**: This is a demo system with synthetic data. All policies, products, and orders are for demonstration purposes only. The system uses a mock OTP (set via `DEMO_OTP_CODE` in your local `.env`) and demo authentication flows that should be replaced in production.

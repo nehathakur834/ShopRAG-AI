@@ -4,8 +4,8 @@ Run against a local demo:
     locust -f loadtests/locustfile.py --host http://127.0.0.1:8000 \
         --headless -u 200 -r 10 -t 5m --csv /tmp/shopassist
 
-Each simulated user logs in through the real demo OTP flow (accounts
-customer1..customer200). Chat traffic is intentionally a minority so the mix
+Each simulated user logs in through the real demo OTP flow (the 200 seeded
+demo customer accounts). Chat traffic is intentionally a minority so the mix
 reflects browse/order/policy support usage. WebSocket stability is covered by
 `WebSocketUser`, enabled with `--class-picker` or by adding it to `--tags`.
 
@@ -18,8 +18,20 @@ from __future__ import annotations
 import json
 import random
 
+import sys
+from pathlib import Path
+
 from locust import HttpUser, between, task
 from locust.exception import StopUser
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from seed.data import FIRST_NAMES, LAST_NAMES
+
+
+def demo_email(index: int) -> str:
+    first = FIRST_NAMES[(index - 1) % len(FIRST_NAMES)]
+    last = LAST_NAMES[((index - 1) // len(FIRST_NAMES)) % len(LAST_NAMES)]
+    return f"{first.lower()}{last.lower()}@demo.test"
 
 
 class ShopUser(HttpUser):
@@ -27,7 +39,7 @@ class ShopUser(HttpUser):
 
     def on_start(self) -> None:
         index = random.randint(1, 200)
-        email = f"customer{index}@demo.test"
+        email = demo_email(index)
         login = self.client.post("/api/auth/login", json={"email": email}, name="/api/auth/login")
         if login.status_code != 200:
             raise StopUser()
@@ -93,7 +105,7 @@ class WebSocketUser(HttpUser):
         except ImportError:  # pragma: no cover - optional client dependency
             raise StopUser()
 
-        email = f"customer{random.randint(1, 200)}@demo.test"
+        email = demo_email(random.randint(1, 200))
         login = self.client.post("/api/auth/login", json={"email": email})
         if login.status_code != 200:
             raise StopUser()

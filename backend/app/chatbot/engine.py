@@ -18,7 +18,7 @@ from app.core.errors import NotFoundError, ValidationError
 from app.core.utils import format_money, human_date, human_datetime, now_utc
 from app.models import ChatMessage, ChatSession, Order, SupportTicket
 from app.models.enums import Intent
-from app.rag.openai_adapter import rewrite_policy_answer
+from app.rag.openai_adapter import is_ready, rewrite_policy_answer
 from app.rag.customer_records import customer_record_search
 from app.rag.service import RagService, lexical_terms, rag_service
 from app.repositories import chat as chat_repo
@@ -246,6 +246,45 @@ def _chat_source_reference(passage) -> dict:
         "document": passage.document_name,
         "page": passage.page_number,
     }
+
+
+_CITATION_RE = re.compile(r"\[(\d+)\]")
+
+
+def _unique_sources_and_citations(answer: str, passages) -> tuple[str, list[dict]]:
+    """Number each source once, so citations and the source list match.
+
+    Several passages can come from the same document. Map them to one number,
+    keep only cited sources, and fold repeated markers like "[1] [1]" to "[1]".
+    """
+    numbers = [int(n) for n in _CITATION_RE.findall(answer)]
+    mapping: dict[int, int] = {}
+    unique: dict[tuple, int] = {}
+    sources: list[dict] = []
+    for number in numbers:
+        if number in mapping or not 1 <= number <= len(passages):
+            continue
+        passage = passages[number - 1]
+        key = (passage.document_name, passage.page_number)
+        if key not in unique:
+            unique[key] = len(sources) + 1
+            sources.append(_chat_source_reference(passage))
+        mapping[number] = unique[key]
+    if not sources:
+        return answer, []
+
+    def _replace(match: re.Match) -> str:
+        target = mapping.get(int(match.group(1)))
+        return f"[{target}]" if target else match.group(0)
+
+    remapped = _CITATION_RE.sub(_replace, answer)
+    remapped = re.sub(r"(\[(\d+)\])(?:[ ,]*\[\2\])+", r"\1", remapped)
+    if len(sources) == 1:
+        # The single source is listed once below the answer, so drop inline markers.
+        remapped = re.sub(r"[ \t]*\[\d+\]", "", remapped)
+        remapped = re.sub(r"[ \t]+([.,;:!?])", r"\1", remapped)
+        remapped = re.sub(r"[ \t]{2,}", " ", remapped).strip()
+    return remapped, sources
 
 
 class ChatEngine:
@@ -1393,6 +1432,9 @@ class ChatEngine:
             and question_terms.issubset({"return", "policy", "exchange", "refund"})
         ):
             return_passages = await self.rag.document_passages("return")
+            grounded = await self._llm_policy_answer(text, return_passages)
+            if grounded is not None:
+                return grounded
             overview = _returns_policy_overview(return_passages)
             if overview:
                 return ChatAnswer(answer=overview)
@@ -1402,6 +1444,9 @@ class ChatEngine:
             and question_terms.issubset({"ship", "shipping", "delivery", "policy"})
         ):
             shipping_passages = await self.rag.document_passages("shipping")
+            grounded = await self._llm_policy_answer(text, shipping_passages)
+            if grounded is not None:
+                return grounded
             overview = _shipping_policy_overview(shipping_passages)
             if overview:
                 return ChatAnswer(answer=overview)
@@ -1411,6 +1456,9 @@ class ChatEngine:
             and question_terms.issubset({"cancellation", "cancel", "order", "policy"})
         ):
             cancellation_passages = await self.rag.document_passages("cancellation")
+            grounded = await self._llm_policy_answer(text, cancellation_passages)
+            if grounded is not None:
+                return grounded
             overview = _cancellation_policy_overview(cancellation_passages)
             if overview:
                 return ChatAnswer(answer=overview)
@@ -1433,20 +1481,31 @@ class ChatEngine:
                 ],
             )
 
-        rewritten = await rewrite_policy_answer(text, passages)
-        if rewritten:
-            answer = rewritten
-            llm_used = True
-            answer_passages = passages
-        else:
-            llm_used = False
-            answer, answer_passages = _extractive_policy_answer(text, passages)
-        sources = [_chat_source_reference(passage) for passage in answer_passages]
+        grounded = await self._llm_policy_answer(text, passages)
+        if grounded is not None:
+            return grounded
+        answer, answer_passages = _extractive_policy_answer(text, passages)
+        answer, sources = _unique_sources_and_citations(answer, answer_passages)
         return ChatAnswer(
             answer=answer,
             cards=[{"type": "sources", "data": {"items": sources}}],
             sources=sources,
-            llm_used=llm_used,
+             llm_used=False,
+        )
+
+    async def _llm_policy_answer(self, question: str, passages) -> ChatAnswer | None:
+        """Let OpenAI write a cited answer from these passages, or None to fall back."""
+        if not is_ready() or not passages:
+            return None
+        rewritten = await rewrite_policy_answer(question, passages)
+        if not rewritten:
+            return None
+        rewritten, sources = _unique_sources_and_citations(rewritten, passages)
+        return ChatAnswer(
+            answer=rewritten,
+            cards=[{"type": "sources", "data": {"items": sources}}],
+            sources=sources,
+            llm_used=True,
         )
 
     async def _support_ticket(self, session, customer, text, entities, context, intent) -> ChatAnswer:
@@ -1518,6 +1577,11 @@ class ChatEngine:
         )
 
     async def _unknown(self, session, customer, text, entities, context, intent) -> ChatAnswer:
+        if is_ready():
+            passages, _meta = await self.rag.search(text)
+            grounded = await self._llm_policy_answer(text, passages)
+            if grounded is not None:
+                return grounded
         return ChatAnswer(
             answer=(
                 "I do not have enough information to answer that, and I will not invent details. "

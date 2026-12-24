@@ -131,7 +131,7 @@ openssl rand -hex 32     # DELIVERY_WEBHOOK_SECRET
 | `JWT_SECRET` | signs access tokens; 32+ random bytes | generated |
 | `DELIVERY_WEBHOOK_SECRET` | HMAC key for carrier webhooks | generated |
 | `ACCESS_TOKEN_TTL_MINUTES` | session lifetime (default 60) | 60 |
-| `DEMO_OTP_ENABLED` / `DEMO_OTP_CODE` | passwordless demo login — **demo only** | `true` / `123456` |
+| `DEMO_OTP_ENABLED` / `DEMO_OTP_CODE` | passwordless demo login — **demo only** | `true` / set in `.env` |
 | `CORS_ORIGINS` | comma-separated browser origins allowed to call the API | `http://localhost:8000,http://127.0.0.1:8000` |
 | `UPLOAD_DIR` | where uploaded policy files are stored | `./data/uploads` → `backend/data/uploads` |
 | `EMBEDDING_MODEL` | local sentence-transformer weights | `sentence-transformers/all-MiniLM-L6-v2` |
@@ -259,15 +259,15 @@ union all select 'document_chunks', count(*) from document_chunks;
 
 | Role | Email | Login |
 |---|---|---|
-| Customer 1 | `customer1@demo.test` | OTP `123456` |
-| Customer 2 | `customer2@demo.test` | OTP `123456` |
-| Administrator | `admin@demo.test` | OTP `123456` |
+| Customer 1 | `aaravsharma@demo.test` | `DEMO_OTP_CODE` from `.env` |
+| Other customers (2–200) | Other `<first><last>@demo.test` accounts, e.g. `ananyasharma@demo.test` | `DEMO_OTP_CODE` from `.env` |
+| Administrator | `admin@demo.test` | `DEMO_OTP_CODE` from `.env` |
 
-Customers 2–200 follow the same pattern. If `DEMO_OTP_ENABLED=false`, the seeded passwords
-are `Demo@12345` (customers) and `Admin@12345` (admin). Mock OTP is refused when
-`APP_ENV=production`.
+The demo OTP comes from your local `.env` (see `.env.example`). If
+`DEMO_OTP_ENABLED=false`, the seed script stores Argon2 password hashes; the
+mock OTP is refused when `APP_ENV=production`.
 
-`customer1@demo.test` has six orders. Four are the useful ones:
+`aaravsharma@demo.test` has six orders. Four are the useful ones:
 
 | Order | Status | Amount |
 |---|---|---|
@@ -430,10 +430,11 @@ Measured on this machine: every URL above returned **200**.
 
 ```bash
 BASE=http://127.0.0.1:8000
+DEMO_OTP=<value of DEMO_OTP_CODE in your .env>
 CH=$(curl -s -X POST "$BASE/api/auth/login" -H 'Content-Type: application/json' \
-  -d '{"email":"customer1@demo.test"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
+  -d '{"email":"aaravsharma@demo.test"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
 TOKEN=$(curl -s -X POST "$BASE/api/auth/verify-otp" -H 'Content-Type: application/json' \
-  -d "{\"challenge_id\":\"$CH\",\"code\":\"123456\"}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+  -d "{\"challenge_id\":\"$CH\",\"code\":\"$DEMO_OTP\"}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 curl -s "$BASE/api/auth/me" -H "Authorization: Bearer $TOKEN"
 curl -s "$BASE/api/orders" -H "Authorization: Bearer $TOKEN"
 ```
@@ -445,7 +446,7 @@ Verified behaviour:
 | Anonymous `/api/orders`, `/api/chat/history`, `/api/notifications`, `/api/admin/dashboard` | `401 authentication_required` |
 | Wrong OTP | `401 invalid_otp` |
 | `/api/auth/me` | `200` with `customer.email`, `customer.role`, `session_expires_at`, `auth_method` |
-| customer2 reading customer1's order / payment | `404 order_not_found` (never 403 — no existence leak) |
+| ananyasharma reading aaravsharma's order / payment | `404 order_not_found` (never 403 — no existence leak) |
 | customer calling `/api/admin/dashboard` | `403 admin_required` |
 | logout, then reusing the same token | `401` (server-side session revoked) |
 | Guest `GET /api/policies` | `200`, 7 documents, no storage paths |
@@ -472,7 +473,7 @@ design; wait five minutes (or restart the API, which resets the in-process limit
 
 Notes that matter:
 
-- **Clarification is correct behaviour**, not a bug: customer1 has six orders, so the engine
+- **Clarification is correct behaviour**, not a bug: aaravsharma has six orders, so the engine
   asks which one instead of guessing. Ask "Where is my **latest** order?" for a direct answer
   (`ORD-100002`, PACKED, with an order card).
 - **Follow-up context works**: "Where is my latest order?" then "When will it arrive?" in the
@@ -504,15 +505,15 @@ Flow: `POST /api/auth/realtime/ticket` → single-use 60-second ticket → conne
 of durable notifications, then live `event` messages for **that customer only**, plus a
 heartbeat and `pong` for client pings.
 
-Executed on 30 Nov 2026 against `ORD-100403` (customer3), with a second socket open as
-customer1:
+Executed on 30 Nov 2026 against `ORD-100403` (vivaansharma@demo.test), with a second socket open as
+aaravsharma@demo.test:
 
 | Step | Result |
 |---|---|
 | Ticket issued | `200`, `{ticket, expires_in_seconds, websocket_url}` |
 | Connect | `{"kind":"connected", customer_id: ..., heartbeat_seconds: 25}` |
 | Reusing a spent ticket | rejected, handshake `403` |
-| `IN_TRANSIT → OUT_FOR_DELIVERY` | `200 applied`, `ORDER_SHIPPED/OUT_FOR_DELIVERY` pushed live to customer3 |
+| `IN_TRANSIT → OUT_FOR_DELIVERY` | `200 applied`, `ORDER_SHIPPED/OUT_FOR_DELIVERY` pushed live to vivaansharma@demo.test |
 | Illegal `OUT_FOR_DELIVERY → PICKED_UP` | `409 invalid_transition`, no state change |
 | `OUT_FOR_DELIVERY → DELIVERED` | `200 applied`, `ORDER_DELIVERED` pushed live |
 | Other customer's socket | **0 messages** — per-customer fan-out holds |
@@ -534,7 +535,7 @@ because those are *order* statuses produced by warehouse/payment steps this demo
 implement. The order's own status is derived from the shipment event
 (`IN_TRANSIT → SHIPPED`, `OUT_FOR_DELIVERY → OUT_FOR_DELIVERY`, `DELIVERED → DELIVERED`).
 
-Side effect of this verification: `ORD-100403` (customer3, not used in the demo script) is now
+Side effect of this verification: `ORD-100403` (vivaansharma@demo.test, not used in the demo script) is now
 `DELIVERED`, and the `delivered` count is 280 until the next `--reset` seed.
 
 **Simulated, not integrated:** there is no real courier. These events come from the admin
@@ -676,7 +677,7 @@ Admin            http://127.0.0.1:8000/admin.html
 Swagger          http://127.0.0.1:8000/docs
 WebSocket        ws://127.0.0.1:8000/ws/customer?ticket=<single-use ticket>
 
-Logins           customer1@demo.test / customer2@demo.test / admin@demo.test
-OTP              123456  (demo mode only)
+Logins           aaravsharma@demo.test / ananyasharma@demo.test / admin@demo.test
+OTP              DEMO_OTP_CODE from your .env  (demo mode only)
 Database         shopassist / shopassist_test on 127.0.0.1:5432, user shopassist
 ```

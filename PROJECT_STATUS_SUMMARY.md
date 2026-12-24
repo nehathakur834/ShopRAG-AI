@@ -84,12 +84,12 @@ vectors. The existing test results below predate this change and have not been r
 ## 👥 Demo User Access
 
 ### Customer Accounts
-- **Primary Demo Customer**: `customer1@demo.test` (OTP: `123456`)
+- **Primary Demo Customer**: `aaravsharma@demo.test` (OTP: `DEMO_OTP_CODE` from `.env`)
 - **Has Orders**: ORD-100001 to ORD-100006
 - **Order Status Mix**: Delivered, Packed, Out for Delivery, Delayed
 
 ### Admin Account
-- **Admin**: `admin@demo.test` (OTP: `123456`)
+- **Admin**: `admin@demo.test` (OTP: `DEMO_OTP_CODE` from `.env`)
 - **Dashboard Access**: Full ecommerce metrics and management
 - **Permissions**: Policy upload, delivery simulation, refund processing
 

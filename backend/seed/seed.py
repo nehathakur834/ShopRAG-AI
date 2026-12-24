@@ -159,12 +159,14 @@ async def ensure_customers(session) -> tuple[Customer, list[Customer]]:
     admin = admin_row
 
     created = 0
+    email_to_index: dict[str, int] = {}
     for index in range(1, 201):
-        email = f"customer{index}@demo.test"
-        if email in existing:
-            continue
         first = FIRST_NAMES[(index - 1) % len(FIRST_NAMES)]
         last = LAST_NAMES[((index - 1) // len(FIRST_NAMES)) % len(LAST_NAMES)]
+        email = f"{first.lower()}{last.lower()}@demo.test"
+        email_to_index[email] = index
+        if email in existing:
+            continue
         city, state, postal = CITIES[(index - 1) % len(CITIES)]
         customer = Customer(
             email=email,
@@ -195,15 +197,14 @@ async def ensure_customers(session) -> tuple[Customer, list[Customer]]:
     customers = list(
         (
             await session.execute(
-                select(Customer)
-                .where(Customer.email.like("customer%@demo.test"))
-                .order_by(Customer.email)
+                select(Customer).where(Customer.role == "customer")
             )
         )
         .scalars()
         .all()
     )
-    customers.sort(key=lambda c: int(c.email.split("@")[0].replace("customer", "")))
+    customers = [c for c in customers if c.email in email_to_index]
+    customers.sort(key=lambda c: email_to_index[c.email])
     return admin, customers
 
 
@@ -779,7 +780,7 @@ async def ensure_chat(session, customers: list[Customer]) -> None:
                 )
             )
     await session.commit()
-    print("chat sessions: seeded for customer1 and customer2")
+    print("chat sessions: seeded for the first two customers")
 
 
 async def ingest_policy_file(session, path: Path, admin_id: uuid.UUID) -> str:

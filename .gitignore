@@ -27,6 +27,7 @@ backups/
 
 # Sensitive data
 /data/uploads/
+/backend/data/uploads/
 data/private/
 data/documents/
 *.pem

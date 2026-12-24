@@ -1123,10 +1123,37 @@
     }
   }
 
+  function formatAnswer(text) {
+    // Render plain answer text as paragraphs and real bullet lists.
+    const fragment = document.createDocumentFragment();
+    let list = null;
+    String(text || "").split("\n").forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line) {
+        list = null;
+        return;
+      }
+      const bullet = line.match(/^[-•*]\s+(.*)$/);
+      if (bullet) {
+        if (!list) {
+          list = el("ul", { className: "answer-list" });
+          fragment.appendChild(list);
+        }
+        list.appendChild(el("li", { text: bullet[1] }));
+        return;
+      }
+      list = null;
+      fragment.appendChild(el("p", { text: line }));
+    });
+    return fragment;
+  }
+
   function addMessage(role, text, options = {}) {
     const isUser = role === "user";
     const row = el("div", { className: `msg msg-${isUser ? "user" : "bot"}` });
-    const bubble = el("div", { className: "msg-bubble", text });
+    const bubble = el("div", { className: "msg-bubble" });
+    if (isUser) bubble.textContent = String(text ?? "");
+    else bubble.appendChild(formatAnswer(text));
     row.appendChild(bubble);
     const meta = el("div", { className: "msg-meta" });
     const stamp = new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
@@ -1184,7 +1211,6 @@
       removeTyping();
       const bubble = addMessage("bot", response.answer);
       if (response.cards && response.cards.length) renderCards(bubble, response.cards);
-      if (response.sources && response.sources.length) renderSources(bubble, response.sources);
       if (response.actions && response.actions.length) renderActions(bubble, response.actions);
       if (response.suggested_questions && response.suggested_questions.length) {
         renderSuggestions(response.suggested_questions);
@@ -1211,7 +1237,6 @@
         if (message.role === "system") return;
         const bubble = addMessage(message.role === "user" ? "user" : "bot", message.text);
         if (message.role !== "user" && message.cards) renderCards(bubble, message.cards);
-        if (message.role !== "user" && message.source_refs) renderSources(bubble, message.source_refs);
       });
     } catch (error) {
       if (error.status !== 404) console.warn(error.message);
@@ -1307,9 +1332,11 @@
 
   function renderSources(bubble, sources) {
     const wrap = el("div", { className: "source-list" });
+    const single = sources.length === 1;
     sources.forEach((source, index) => {
+      const where = `${source.document}${source.page ? ", page " + source.page : ""}`;
       const item = el("div", { className: "source-item" }, [
-        el("div", { text: `[${index + 1}] ${source.document}${source.page ? ", page " + source.page : ""}` }),
+        el("div", { text: single ? `Source: ${where}` : `[${index + 1}] ${where}` }),
       ]);
       wrap.appendChild(item);
     });

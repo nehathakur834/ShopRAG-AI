@@ -565,7 +565,13 @@ textarea { resize: vertical; }
   color: #fff; border-color: transparent;
   border-bottom-right-radius: 5px;
 }
-.msg-bot .msg-bubble { border-bottom-left-radius: 5px; }
+.msg-bot .msg-bubble { border-bottom-left-radius: 5px; white-space: normal; }
+.msg-bot .msg-bubble p { margin: 0 0 0.55rem; }
+.msg-bot .msg-bubble p:last-child { margin-bottom: 0; }
+.msg-bot .msg-bubble .answer-list { margin: 0.35rem 0 0.55rem; padding-left: 1.15rem; }
+.msg-bot .msg-bubble .answer-list:last-child { margin-bottom: 0; }
+.msg-bot .msg-bubble .answer-list li { margin-bottom: 0.3rem; }
+.msg-bot .msg-bubble .answer-list li:last-child { margin-bottom: 0; }
 .msg-meta {
   display: flex; align-items: center; gap: 0.45rem;
   margin-top: 0.25rem; padding: 0 0.2rem;

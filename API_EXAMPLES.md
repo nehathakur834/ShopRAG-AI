@@ -11,15 +11,16 @@ Base URL: `http://127.0.0.1:8000`. All JSON errors use:
 
 ```bash
 BASE=http://127.0.0.1:8000
+DEMO_OTP=<value of DEMO_OTP_CODE in your .env>
 
 CHALLENGE=$(curl -s -X POST "$BASE/api/auth/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"customer1@demo.test"}' \
+  -d '{"email":"aaravsharma@demo.test"}' \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
 
 TOKEN=$(curl -s -X POST "$BASE/api/auth/verify-otp" \
   -H 'Content-Type: application/json' \
-  -d "{\"challenge_id\":\"$CHALLENGE\",\"code\":\"123456\"}" \
+  -d "{\"challenge_id\":\"$CHALLENGE\",\"code\":\"$DEMO_OTP\"}" \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 
 curl -s "$BASE/api/auth/me" -H "Authorization: Bearer $TOKEN"
@@ -163,10 +164,11 @@ curl -s "$BASE/api/support/tickets" -H "Authorization: Bearer $TOKEN"
 ## Admin
 
 ```bash
+DEMO_OTP=<value of DEMO_OTP_CODE in your .env>
 ADMIN_CHALLENGE=$(curl -s -X POST "$BASE/api/auth/login" -H 'Content-Type: application/json' \
   -d '{"email":"admin@demo.test"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
 ADMIN_TOKEN=$(curl -s -X POST "$BASE/api/auth/verify-otp" -H 'Content-Type: application/json' \
-  -d "{\"challenge_id\":\"$ADMIN_CHALLENGE\",\"code\":\"123456\"}" \
+  -d "{\"challenge_id\":\"$ADMIN_CHALLENGE\",\"code\":\"$DEMO_OTP\"}" \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 
 curl -s "$BASE/api/admin/dashboard"        -H "Authorization: Bearer $ADMIN_TOKEN"

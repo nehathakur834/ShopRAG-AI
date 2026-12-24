@@ -28,11 +28,11 @@ Open:
 
 | Role | Email | OTP |
 |---|---|---|
-| Customer 1 | `customer1@demo.test` | `123456` |
-| Customer 2 | `customer2@demo.test` | `123456` |
-| Administrator | `admin@demo.test` | `123456` |
+| Customer 1 | `aaravsharma@demo.test` | `DEMO_OTP_CODE` from `.env` |
+| Other customers (2–200) | Other `<first><last>@demo.test` accounts, e.g. `ananyasharma@demo.test` | `DEMO_OTP_CODE` from `.env` |
+| Administrator | `admin@demo.test` | `DEMO_OTP_CODE` from `.env` |
 
-Useful seeded orders for `customer1@demo.test`:
+Useful seeded orders for `aaravsharma@demo.test`:
 
 | Order | Scenario |
 |---|---|
@@ -44,8 +44,8 @@ Useful seeded orders for `customer1@demo.test`:
 ## 1. Customer authentication
 
 1. Open the storefront and click **Sign in**.
-2. Enter `customer1@demo.test`; the demo OTP is pre-filled; submit.
-3. Open **My Orders**. Only customer1's orders appear.
+2. Enter `aaravsharma@demo.test`; the demo OTP is pre-filled; submit.
+3. Open **My Orders**. Only aaravsharma's orders appear.
 
 Say: "Login is OTP-based with a short-lived JWT, a server-side session and a
 CSRF-protected cookie. Customer IDs are taken from the token, never from the
@@ -89,7 +89,7 @@ show real prices and availability. Try `Show products under ₹1,000` too.
 
 ## 5. Real-time delivery update (no refresh)
 
-1. Keep the customer chat page open in one window (signed in as customer1).
+1. Keep the customer chat page open in one window (signed in as aaravsharma).
 2. In a second window open the admin dashboard as `admin@demo.test`.
 3. In **Delivery simulator**, pick `ORD-100003` and set status
    `OUT_FOR_DELIVERY`; submit.
@@ -103,7 +103,7 @@ missed notifications from the database."
 
 ## 6. Return, approval and refund
 
-1. Still as customer1, open **My Orders** → `ORD-100001` → **Return or
+1. Still as aaravsharma, open **My Orders** → `ORD-100001` → **Return or
    exchange**.
 2. Tick one eligible item, choose reason `Wrong size delivered`, submit. The
    request is created as `REQUESTED` (or `PICKUP_SCHEDULED` with a slot).
@@ -139,10 +139,10 @@ The bot refuses to invent an answer and offers to create a support ticket.
 
 ## 9. Security isolation
 
-1. In a private window, sign in as `customer2@demo.test`.
-2. Request customer1's order id or chat session id (via chat or the API).
+1. In a private window, sign in as `ananyasharma@demo.test`.
+2. Request aaravsharma's order id or chat session id (via chat or the API).
 3. Result is `404 order_not_found` / `chat_session_not_found`; no data leaks.
-4. Try an admin endpoint with customer2's token: `403 admin_required`.
+4. Try an admin endpoint with ananyasharma's token: `403 admin_required`.
 
 ## 10. OpenAI modes
 

@@ -150,6 +150,9 @@ cp .env.example .env
 #   JWT_SECRET=<openssl rand -hex 32>
 #   DELIVERY_WEBHOOK_SECRET=<openssl rand -hex 32>
 #   APP_ENV=demo
+#   DEMO_OTP_CODE=123456
+#   OPENAI_ENABLED=false          # change to true to use OpenAI
+#   OPENAI_API_KEY=               # add your key when OPENAI_ENABLED=true
 #   UPLOAD_DIR=./data/uploads
 
 # pgvector must be enabled once per database by a PostgreSQL administrator.
@@ -186,16 +189,18 @@ are reported in the application log.
 ## Demo credentials and data
 
 Demo authentication uses a fixed OTP and is **for local synthetic data only**.
+The seed script creates all accounts; none are real users. The demo OTP is
+`DEMO_OTP_CODE=123456` in your local `.env` (see `.env.example`).
 
 | Account | Email | Login |
 |---|---|---|
-| Customer 1 | `customer1@demo.test` | OTP `123456` |
-| Customers 2–200 | `customer2@demo.test` … `customer200@demo.test` | OTP `123456` |
+| Customers (200) | `<first><last>@demo.test`, e.g. `aaravsharma@demo.test` | OTP `123456` |
 | Administrator | `admin@demo.test` | OTP `123456` |
 
-If demo OTP is disabled, seeded passwords are `Demo@12345` (customers) and
-`Admin@12345` (admin). Passwords are Argon2 hashes; they are not used while
-`DEMO_OTP_ENABLED=true` in demo mode.
+If demo OTP is disabled, the seed script stores Argon2 password hashes; the
+passwords are not used while `DEMO_OTP_ENABLED=true` in demo mode. The app
+refuses to start with demo OTP enabled in production, so these logins are
+local-only.
 
 Seeded volume (verified from the running demo database):
 
@@ -215,7 +220,7 @@ Seeded volume (verified from the running demo database):
 | document_chunks | 8 |
 | notifications | 15 |
 
-`customer1@demo.test` has six orders. Four are useful in the walkthrough:
+`aaravsharma@demo.test` has six orders. Four are useful in the walkthrough:
 
 | Order | Status | Total |
 |---|---|---|
@@ -243,7 +248,7 @@ Environment variables are validated by `backend/app/core/config.py`; see
 | `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS` | Challenge limits | `5`, `5` |
 | `DELIVERY_WEBHOOK_SECRET` | HMAC secret for delivery events | must be replaced |
 | `DELIVERY_WEBHOOK_TOLERANCE_SECONDS` | Allowed clock skew | `300` |
-| `OPENAI_ENABLED`, `OPENAI_API_KEY`, `OPENAI_MODEL` | Optional grounded wording | `false`, empty, `gpt-5.4-mini-2026-03-17` |
+| `OPENAI_ENABLED`, `OPENAI_API_KEY`, `OPENAI_MODEL` | Optional grounded wording. Set `OPENAI_ENABLED=true` and put your key in `OPENAI_API_KEY` to turn it on; restart the server after the change. | `false`, empty, `gpt-5.4-mini-2026-03-17` |
 | `EMBEDDING_MODEL`, `EMBEDDING_BACKEND` | Local embeddings | `all-MiniLM-L6-v2`, `auto` |
 | `UPLOAD_DIR` | Uploaded policy files | `./data/uploads` (→ `backend/data/uploads`) |
 | `RAG_CHUNK_WORDS`, `RAG_CHUNK_OVERLAP`, `RAG_TOP_K` | Chunking and retrieval | `350`, `50`, `4` |
@@ -299,14 +304,15 @@ path returns `422 order_id_mismatch`, and the body-scoped
 
 ```bash
 BASE=http://127.0.0.1:8000
+DEMO_OTP=<value of DEMO_OTP_CODE in your .env>
 
 CHALLENGE=$(curl -s -X POST "$BASE/api/auth/login" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"customer1@demo.test"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
+  -d '{"email":"aaravsharma@demo.test"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
 
 TOKEN=$(curl -s -X POST "$BASE/api/auth/verify-otp" \
   -H 'Content-Type: application/json' \
-  -d "{\"challenge_id\":\"$CHALLENGE\",\"code\":\"123456\"}" \
+  -d "{\"challenge_id\":\"$CHALLENGE\",\"code\":\"$DEMO_OTP\"}" \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 
 curl -s -X POST "$BASE/api/chat/message" \
@@ -362,10 +368,11 @@ token, the current order version and an idempotency key. Calling chat with
 ### Admin
 
 ```bash
+DEMO_OTP=<value of DEMO_OTP_CODE in your .env>
 ADMIN_CHALLENGE=$(curl -s -X POST "$BASE/api/auth/login" -H 'Content-Type: application/json' \
   -d '{"email":"admin@demo.test"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["challenge_id"])')
 ADMIN_TOKEN=$(curl -s -X POST "$BASE/api/auth/verify-otp" -H 'Content-Type: application/json' \
-  -d "{\"challenge_id\":\"$ADMIN_CHALLENGE\",\"code\":\"123456\"}" \
+  -d "{\"challenge_id\":\"$ADMIN_CHALLENGE\",\"code\":\"$DEMO_OTP\"}" \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 
 curl -s "$BASE/api/admin/dashboard" -H "Authorization: Bearer $ADMIN_TOKEN"
@@ -570,8 +577,8 @@ support without one.
 
 ## Demo walkthrough
 
-1. Open <http://127.0.0.1:8000/> and log in as `customer1@demo.test` with OTP
-   `123456`.
+1. Open <http://127.0.0.1:8000/> and log in as `aaravsharma@demo.test` with the
+   `DEMO_OTP_CODE` from your `.env`.
 2. Ask **"Where is my latest order?"** — the answer and card come from
    `ORD-100002` in PostgreSQL.
 3. Ask **"When will it arrive?"** in the same chat — the follow-up uses session
@@ -597,7 +604,7 @@ support without one.
    as completed.
 10. Ask an unrelated question ("What is the meaning of life?") and use the
     offered support action to open a ticket; view it and the analytics in admin.
-11. Log in as `customer2@demo.test` and confirm that customer1's order IDs are
+11. Log in as `ananyasharma@demo.test` and confirm that `aaravsharma@demo.test`'s order IDs are
     not accessible (404), including chat session IDs.
 
 ## Operations

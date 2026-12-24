@@ -28,8 +28,13 @@ _TEST_URL = os.environ.get("TEST_DATABASE_URL")
 if _TEST_URL:
     os.environ["DATABASE_URL"] = _TEST_URL
 else:  # pragma: no cover - only for unusual local setups
+    from urllib.parse import urlsplit, urlunsplit
+
     base = os.environ.get("DATABASE_URL", "")
-    os.environ["DATABASE_URL"] = base.replace("/shopassist?", "/shopassist_test?")
+    parts = urlsplit(base)
+    if not parts.path.rstrip("/").endswith("_test"):
+        base = urlunsplit(parts._replace(path=parts.path.rstrip("/") + "_test"))
+    os.environ["DATABASE_URL"] = base
 
 _TMP = Path(tempfile.mkdtemp(prefix="shopassist-tests-"))
 os.environ["UPLOAD_DIR"] = str(_TMP / "uploads")
@@ -121,7 +126,6 @@ async def clean_state(prepare_database):
         for sequence in SEQUENCES:
             await session.execute(text(f"ALTER SEQUENCE {sequence} RESTART WITH 1"))
         await session.commit()
-    rag_service.store.clear()
     rag_service._loaded = False
     yield
 

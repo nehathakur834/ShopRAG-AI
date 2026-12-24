@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     openai_enabled: bool = False
     openai_api_key: str = ""
     openai_model: str = "gpt-5.4-mini-2026-03-17"
-    openai_timeout_seconds: float = 8.0
+    openai_timeout_seconds: float = 15.0
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_backend: str = "auto"  # auto | sentence | hash
