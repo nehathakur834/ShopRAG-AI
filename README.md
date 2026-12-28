@@ -146,7 +146,7 @@ pip install -r requirements.txt
 
 cp .env.example .env
 # Edit .env:
-#   DATABASE_URL=postgresql+asyncpg://shopassist:shopassist@127.0.0.1:5432/shopassist
+#   DATABASE_URL=postgresql+asyncpg://YOUR_DB_USER:YOUR_DB_PASSWORD@127.0.0.1:5432/shopassist
 #   JWT_SECRET=<openssl rand -hex 32>
 #   DELIVERY_WEBHOOK_SECRET=<openssl rand -hex 32>
 #   APP_ENV=demo
